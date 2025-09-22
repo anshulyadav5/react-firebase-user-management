@@ -1,7 +1,10 @@
 /**
  * Logger utility that respects environment variables for log levels
  * Provides controlled logging based on environment configuration
+ * Supports both console and database logging
  */
+
+import { DatabaseService } from '../services/databaseService.js';
 
 // Log levels in order of severity
 const LOG_LEVELS = {
@@ -31,11 +34,40 @@ const isDebugLogsEnabled = () => {
   return import.meta.env.VITE_ENABLE_DEBUG_LOGS === 'true';
 };
 
+const isDatabaseLogsEnabled = () => {
+  return import.meta.env.VITE_ENABLE_DATABASE_LOGS === 'true';
+};
+
 // Logger class
 class Logger {
   constructor() {
     this.currentLevel = getCurrentLogLevel();
     this.isDevelopment = import.meta.env.DEV;
+    this.sessionId = this.generateSessionId();
+    this.userId = null; // Will be set when user logs in
+  }
+
+  /**
+   * Generate a unique session ID for tracking logs
+   * @returns {string} - Unique session identifier
+   */
+  generateSessionId() {
+    return `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+  }
+
+  /**
+   * Set the current user ID for logging context
+   * @param {string} userId - Current user ID
+   */
+  setUserId(userId) {
+    this.userId = userId;
+  }
+
+  /**
+   * Clear the current user ID (on logout)
+   */
+  clearUserId() {
+    this.userId = null;
   }
 
   /**
@@ -59,6 +91,41 @@ class Logger {
   }
 
   /**
+   * Save log to database if enabled
+   * @param {string} level - Log level
+   * @param {string} message - Log message
+   * @param {Object} metadata - Additional log metadata
+   */
+  async saveToDatabase(level, message, metadata = {}) {
+    if (!isDatabaseLogsEnabled()) {
+      return;
+    }
+
+    try {
+      const logData = {
+        level: level.toUpperCase(),
+        message,
+        timestamp: new Date(),
+        userId: this.userId,
+        sessionId: this.sessionId,
+        component: metadata.component || null,
+        action: metadata.action || null,
+        metadata: {
+          ...metadata,
+          userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : null,
+          url: typeof window !== 'undefined' ? window.location.href : null,
+          isDevelopment: this.isDevelopment
+        }
+      };
+
+      await DatabaseService.createLog(logData);
+    } catch (error) {
+      // Silently fail database logging to avoid infinite loops
+      console.warn('Failed to save log to database:', error.message);
+    }
+  }
+
+  /**
    * Debug logging - only in development and when enabled
    * @param {string} message - Debug message
    * @param {...any} args - Additional arguments
@@ -66,6 +133,7 @@ class Logger {
   debug(message, ...args) {
     if (this.shouldLog(LOG_LEVELS.DEBUG) && isDebugLogsEnabled() && this.isDevelopment) {
       console.debug(this.formatMessage('DEBUG', message), ...args);
+      this.saveToDatabase('DEBUG', message, { args });
     }
   }
 
@@ -78,6 +146,7 @@ class Logger {
     if (this.shouldLog(LOG_LEVELS.INFO) && isConsoleLogsEnabled()) {
       console.info(this.formatMessage('INFO', message), ...args);
     }
+    this.saveToDatabase('INFO', message, { args });
   }
 
   /**
@@ -89,6 +158,7 @@ class Logger {
     if (this.shouldLog(LOG_LEVELS.WARN) && isConsoleLogsEnabled()) {
       console.warn(this.formatMessage('WARN', message), ...args);
     }
+    this.saveToDatabase('WARN', message, { args });
   }
 
   /**
@@ -100,6 +170,7 @@ class Logger {
     if (this.shouldLog(LOG_LEVELS.ERROR) && isErrorLogsEnabled()) {
       console.error(this.formatMessage('ERROR', message), ...args);
     }
+    this.saveToDatabase('ERROR', message, { args });
   }
 
   /**
@@ -111,6 +182,7 @@ class Logger {
     if (isConsoleLogsEnabled()) {
       console.log(this.formatMessage('LOG', message), ...args);
     }
+    this.saveToDatabase('LOG', message, { args });
   }
 }
 
@@ -122,3 +194,6 @@ export { logger };
 
 // Export individual methods for convenience
 export const { debug, info, warn, error, log } = logger;
+
+// Export utility methods for user management
+export const { setUserId, clearUserId } = logger;

@@ -17,7 +17,8 @@ export class DatabaseService {
     TASKS: 'tasks',
     NOTIFICATIONS: 'notifications',
     SETTINGS: 'settings',
-    ANALYTICS: 'analytics'
+    ANALYTICS: 'analytics',
+    LOGS: 'logs'
   };
 
   // User Operations
@@ -358,5 +359,91 @@ export class DatabaseService {
     
     await Promise.all(searchPromises);
     return { success: true, results };
+  }
+
+  // Log Operations
+  static async createLog(logData) {
+    return ErrorHandler.safeExecute(async () => {
+      const log = {
+        level: logData.level,
+        message: logData.message,
+        timestamp: logData.timestamp || serverTimestamp(),
+        userId: logData.userId || null,
+        sessionId: logData.sessionId || null,
+        component: logData.component || null,
+        action: logData.action || null,
+        metadata: logData.metadata || {},
+        userAgent: logData.userAgent || null,
+        ip: logData.ip || null,
+        createdAt: serverTimestamp()
+      };
+      return await FirestoreService.create(this.COLLECTIONS.LOGS, log);
+    }, 'Failed to create log entry');
+  }
+
+  static async getLogs(options = {}) {
+    return ErrorHandler.safeExecute(async () => {
+      const { 
+        level = null, 
+        userId = null, 
+        startDate = null, 
+        endDate = null,
+        limit = 100,
+        orderBy = 'timestamp',
+        orderDirection = 'desc'
+      } = options;
+
+      let query = FirestoreService.getCollection(this.COLLECTIONS.LOGS);
+      
+      if (level) {
+        query = FirestoreService.addWhereClause(query, 'level', '==', level);
+      }
+      
+      if (userId) {
+        query = FirestoreService.addWhereClause(query, 'userId', '==', userId);
+      }
+      
+      if (startDate) {
+        query = FirestoreService.addWhereClause(query, 'timestamp', '>=', startDate);
+      }
+      
+      if (endDate) {
+        query = FirestoreService.addWhereClause(query, 'timestamp', '<=', endDate);
+      }
+
+      query = FirestoreService.addOrderBy(query, orderBy, orderDirection);
+      query = FirestoreService.addLimit(query, limit);
+
+      return await FirestoreService.executeQuery(query);
+    }, 'Failed to retrieve logs');
+  }
+
+  static async getLogsByLevel(level, options = {}) {
+    return this.getLogs({ ...options, level });
+  }
+
+  static async getUserLogs(userId, options = {}) {
+    return this.getLogs({ ...options, userId });
+  }
+
+  static async deleteOldLogs(daysToKeep = 30) {
+    return ErrorHandler.safeExecute(async () => {
+      const cutoffDate = new Date();
+      cutoffDate.setDate(cutoffDate.getDate() - daysToKeep);
+      
+      const oldLogs = await FirestoreService.query(
+        this.COLLECTIONS.LOGS,
+        [['timestamp', '<', cutoffDate]]
+      );
+      
+      if (oldLogs.length > 0) {
+        const deletePromises = oldLogs.map(log => 
+          FirestoreService.delete(this.COLLECTIONS.LOGS, log.id)
+        );
+        await Promise.all(deletePromises);
+      }
+      
+      return { success: true, deletedCount: oldLogs.length };
+    }, 'Failed to delete old logs');
   }
 }

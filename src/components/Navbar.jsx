@@ -109,7 +109,18 @@ const Navbar = () => {
                 </ul>
 
                 {/* User menu - Enhanced for mobile */}
-                <div className="d-flex align-items-center">
+                <div className="d-flex align-items-center gap-2">
+                  {/* Standalone Logout Button */}
+                  <button 
+                    onClick={handleLogout}
+                    className="btn btn-outline-danger d-flex align-items-center px-3 py-2"
+                    style={{ minHeight: '44px' }}
+                    title="Sign Out"
+                  >
+                    <i className="fas fa-sign-out-alt me-2"></i>
+                    <span className="d-none d-lg-inline">Logout</span>
+                  </button>
+                  
                   <div className="dropdown">
                     <button 
                       className="btn btn-outline-light dropdown-toggle d-flex align-items-center px-3 py-2" 
