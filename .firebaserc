@@ -1,5 +1,5 @@
 {
   "projects": {
-    "default": "your-firebase-project-id"
+    "default": "react-firebase-user-mgmt"
   }
 }

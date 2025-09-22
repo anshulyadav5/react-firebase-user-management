@@ -3,7 +3,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useNavigate } from 'react-router-dom';
 
 const Auth = () => {
-  const { login, signup, signInWithGoogle, logout, currentUser, clearAuthStatus } = useAuth();
+  const { login, signup, logout, currentUser } = useAuth();
   const navigate = useNavigate();
   const [isLogin, setIsLogin] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -29,8 +29,7 @@ const Auth = () => {
   useEffect(() => {
     setError('');
     setSuccess('');
-    clearAuthStatus();
-  }, [isLogin, clearAuthStatus]);
+  }, [isLogin]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -224,49 +223,17 @@ const Auth = () => {
         </button>
       </form>
       
-      <div className="mt-4">
-        <button
-            onClick={async () => {
-              setError('');
-              setSuccess('');
-              setLoading(true);
-              try {
-                await signInWithGoogle();
-                setSuccess('Google sign-in successful!');
-                navigate('/dashboard');
-              } catch (error) {
-                setError(error.message || 'Google sign-in failed. Please try again.');
-              } finally {
-                setLoading(false);
-              }
-            }}
-            disabled={loading}
-            className={`w-full py-2 px-4 rounded-md font-medium transition-colors flex items-center justify-center ${
-              loading 
-                ? 'bg-gray-100 border-gray-300 text-gray-400 cursor-not-allowed' 
-                : 'bg-white border-gray-300 hover:bg-gray-50 text-gray-700 border'
-            }`}
-          >
-            {loading ? 'Signing in...' : (
-              <>
-                <GoogleIcon />
-                {isLogin ? 'Sign in with Google' : 'Sign up with Google'}
-              </>
-            )}
-          </button>
-      </div>
-      
-      <div className="mt-4 text-center">
-        <p className="text-sm text-gray-600">
-          {isLogin ? "Don't have an account?" : "Already have an account?"}
+      <div className="mt-6 text-center">
+        <p className="text-gray-600">
+          {isLogin ? "Don't have an account?" : "Already have an account? "}
           <button
             onClick={() => setIsLogin(!isLogin)}
-            className="ml-1 text-blue-600 hover:text-blue-700 font-medium"
+            className="text-blue-600 hover:text-blue-800 font-medium"
           >
-            {isLogin ? 'Register' : 'Login'}
+            {isLogin ? 'Sign up' : 'Sign in'}
           </button>
         </p>
-        </div>
+      </div>
       </div>
     </div>
     </div>
