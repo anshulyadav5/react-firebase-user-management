@@ -4,15 +4,24 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import './index.css'
 import App from './App'
 
-// Load browser logging test utilities in development
+// Load browser testing utilities in development
 if (import.meta.env.DEV) {
-  import('./utils/browserLogTest.js').then(module => {
-    window.runLoggingTest = module.runLoggingTest;
-    window.quickLogTest = module.quickLogTest;
-    console.log('🔧 Logging test utilities loaded! Use window.runLoggingTest() or window.quickLogTest()');
-  }).catch(err => {
-    console.warn('Failed to load logging test utilities:', err);
-  });
+  try {
+    const { runLoggingTest, quickLogTest } = await import('./utils/browserLogTest.js');
+    const { QuickActions } = await import('./utils/quickActions.js');
+    
+    // Make test functions available globally
+    window.runLoggingTest = runLoggingTest;
+    window.quickLogTest = quickLogTest;
+    window.QuickActions = QuickActions;
+    
+    console.log('🔧 Development utilities loaded:');
+    console.log('  - window.runLoggingTest() - Full logging system test');
+    console.log('  - window.quickLogTest() - Quick logging test');
+    console.log('  - window.QuickActions - System management utilities');
+  } catch (error) {
+    console.error('Failed to load development utilities:', error);
+  }
 }
 
 createRoot(document.getElementById('root')).render(

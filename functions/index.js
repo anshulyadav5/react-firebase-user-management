@@ -1,18 +1,14 @@
-/**
- * Firebase Functions Entry Point
- * Exports all cloud functions for the React Firebase User Management app
- */
-
 const { initializeApp } = require('firebase-admin/app');
-const { setGlobalOptions } = require('firebase-functions');
 
 // Initialize Firebase Admin
 initializeApp();
 
-// Set global options for cost control
-setGlobalOptions({ maxInstances: 10 });
+// Set global options
+const globalOptions = {
+  maxInstances: 10,
+};
 
-// Import and export authentication functions
+// Auth functions
 const {
   createUserProfile,
   updateUserProfile,
@@ -20,12 +16,7 @@ const {
   trackUserLogin
 } = require('./src/auth/authFunctions');
 
-exports.createUserProfile = createUserProfile;
-exports.updateUserProfile = updateUserProfile;
-exports.deleteUserAccount = deleteUserAccount;
-exports.trackUserLogin = trackUserLogin;
-
-// Import and export user management functions
+// User management functions
 const {
   getUserById,
   getAllUsers,
@@ -34,13 +25,7 @@ const {
   searchUsers
 } = require('./src/users/userFunctions');
 
-exports.getUserById = getUserById;
-exports.getAllUsers = getAllUsers;
-exports.updateUser = updateUser;
-exports.deleteUser = deleteUser;
-exports.searchUsers = searchUsers;
-
-// Import and export database functions
+// Database functions
 const {
   createDocument,
   getDocument,
@@ -50,9 +35,79 @@ const {
   batchOperations
 } = require('./src/database/databaseFunctions');
 
-exports.createDocument = createDocument;
-exports.getDocument = getDocument;
-exports.updateDocument = updateDocument;
-exports.deleteDocument = deleteDocument;
-exports.queryDocuments = queryDocuments;
-exports.batchOperations = batchOperations;
+// Email service functions
+const {
+  sendEmail,
+  sendBulkEmail,
+  getEmailTemplates,
+  getEmailHistory
+} = require('./src/services/emailService');
+
+// Analytics service functions
+const {
+  trackActivity,
+  getUserAnalytics,
+  getSystemMetrics,
+  generateReport,
+  getPopularContent
+} = require('./src/services/analyticsService');
+
+// Notification service functions
+const {
+  sendNotification,
+  getUserNotifications,
+  markNotificationRead,
+  updateNotificationPreferences,
+  subscribeToTopic,
+  unsubscribeFromTopic,
+  updateFCMToken,
+  getNotificationStats
+} = require('./src/services/notificationService');
+
+// Backup service functions
+const {
+  createBackup,
+  restoreBackup,
+  listBackups,
+  deleteBackup,
+  scheduledBackup,
+  performMaintenance
+} = require('./src/utils/backupService');
+
+// Import services
+const emailService = require('./src/services/emailService');
+const analyticsService = require('./src/services/analyticsService');
+const notificationService = require('./src/services/notificationService');
+const backupService = require('./src/utils/backupService');
+
+// Import API routes and webhooks
+const apiRoutes = require('./src/api/apiRoutes');
+const webhooks = require('./src/api/webhooks');
+
+// Export all functions
+module.exports = {
+  // Auth functions
+  ...authFunctions,
+  
+  // User functions
+  ...userFunctions,
+  
+  // Database functions
+  ...databaseFunctions,
+  
+  // Email service functions
+  ...emailService,
+  
+  // Analytics service functions
+  ...analyticsService,
+  
+  // Notification service functions
+  ...notificationService,
+  
+  // Backup service functions
+  ...backupService,
+  
+  // API routes and webhooks
+  ...apiRoutes,
+  ...webhooks
+};

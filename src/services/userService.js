@@ -24,6 +24,10 @@ import { db } from '../firebase/config';
 import { User } from '../models/User';
 import { ErrorHandler } from '../utils/validation';
 import { logger } from '../utils';
+import { DatabaseService } from './databaseService';
+
+// Use the USERS collection constant from DatabaseService
+const USERS_COLLECTION = DatabaseService.COLLECTIONS.USERS;
 
 export class UserService {
   /**

@@ -1,47 +1,83 @@
 /**
  * Authentication Functions
- * Handles authentication-related Firebase Functions
+ * Handles user authentication, profile management, and login tracking
  */
 
 const { onCall, HttpsError } = require('firebase-functions/v2/https');
+const { getFirestore, FieldValue } = require('firebase-admin/firestore');
 const { getAuth } = require('firebase-admin/auth');
-const { getFirestore } = require('firebase-admin/firestore');
 const { logger } = require('firebase-functions');
+const { requireAuth, logRequest } = require('../middleware/authMiddleware');
+const { validateData, sanitizeData } = require('../utils/validators');
+const { logAuthEvent, logUserAction } = require('../utils/logger');
 
-const auth = getAuth();
 const db = getFirestore();
+const auth = getAuth();
 
 /**
- * Create user profile after authentication
+ * Create user profile in Firestore
  */
 exports.createUserProfile = onCall(async (request) => {
   try {
-    const { uid, email, displayName, photoURL } = request.data;
+    logRequest('createUserProfile', request);
     
-    if (!uid) {
-      throw new HttpsError('invalid-argument', 'User ID is required');
+    if (!request.auth) {
+      throw new HttpsError('unauthenticated', 'User must be authenticated');
     }
 
-    const userProfile = {
-      uid,
-      email: email || null,
-      displayName: displayName || null,
-      photoURL: photoURL || null,
+    const { displayName, email, photoURL, customClaims = {} } = request.data;
+    const userId = request.auth.uid;
+
+    // Validate and sanitize input data
+    const profileData = {
+      uid: userId,
+      email: sanitizeData(email || request.auth.token.email),
+      displayName: sanitizeData(displayName || request.auth.token.name || ''),
+      photoURL: sanitizeData(photoURL || request.auth.token.picture || ''),
+      emailVerified: request.auth.token.email_verified || false,
+      createdAt: FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp(),
+      lastLoginAt: FieldValue.serverTimestamp(),
+      loginCount: 1,
+      isActive: true,
       role: 'user',
-      status: 'active',
-      createdAt: new Date(),
-      updatedAt: new Date(),
-      lastLoginAt: new Date(),
-      loginCount: 1
+      customClaims: sanitizeData(customClaims),
+      notificationPreferences: {
+        pushNotifications: true,
+        emailNotifications: true,
+        inAppNotifications: true
+      }
     };
 
-    await db.collection('users').doc(uid).set(userProfile);
+    // Check if profile already exists
+    const existingProfile = await db.collection('users').doc(userId).get();
+    if (existingProfile.exists) {
+      logAuthEvent('profile_creation_attempted', userId, { reason: 'profile_already_exists' });
+      throw new HttpsError('already-exists', 'User profile already exists');
+    }
+
+    // Create user profile
+    await db.collection('users').doc(userId).set(profileData);
     
-    logger.info(`User profile created for ${uid}`);
-    return { success: true, message: 'User profile created successfully' };
-    
+    logAuthEvent('profile_created', userId, { email: profileData.email });
+    logUserAction(userId, 'profile_created', { email: profileData.email });
+
+    return { 
+      success: true, 
+      message: 'User profile created successfully',
+      profile: {
+        uid: profileData.uid,
+        email: profileData.email,
+        displayName: profileData.displayName,
+        photoURL: profileData.photoURL
+      }
+    };
+
   } catch (error) {
     logger.error('Error creating user profile:', error);
+    if (error instanceof HttpsError) {
+      throw error;
+    }
     throw new HttpsError('internal', 'Failed to create user profile');
   }
 });
