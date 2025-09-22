@@ -1,5 +1,9 @@
 import React, { useEffect } from 'react';
-import { CloseIcon } from './Icons';
+
+// Simple CloseIcon component
+const CloseIcon = ({ className }) => (
+  <div className={`${className} flex items-center justify-center font-bold cursor-pointer`}>✕</div>
+);
 
 const Modal = ({ 
   isOpen, 

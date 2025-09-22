@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import { User } from '../models/User';
+import { logger } from '../utils';
 
 const UserManagement = () => {
   const { UserService, currentUser, userProfile } = useAuth();
@@ -60,7 +61,7 @@ const UserManagement = () => {
         adminUsers: adminUsers.length
       });
     } catch (error) {
-      console.error('Error loading stats:', error);
+      logger.error('Error loading stats:', error);
     }
   };
 

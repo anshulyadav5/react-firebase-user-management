@@ -22,7 +22,7 @@ export const API_ROUTES = {
   }
 };
 
-// Application Routes
+// Application Routes (consolidated from constants/index.js)
 export const APP_ROUTES = {
   HOME: '/',
   LOGIN: '/login',
@@ -33,6 +33,16 @@ export const APP_ROUTES = {
   SETTINGS: '/settings',
   FORGOT_PASSWORD: '/forgot-password',
   RESET_PASSWORD: '/reset-password'
+};
+
+// Legacy ROUTES export for backward compatibility
+export const ROUTES = {
+  HOME: '/',
+  DASHBOARD: '/dashboard',
+  PROFILE: '/profile',
+  COMPOSE: '/compose',
+  USER_MANAGEMENT: '/users',
+  AUTH: '/auth'
 };
 
 // User Roles
@@ -226,6 +236,22 @@ export const EVENTS = {
   THEME: {
     CHANGED: 'theme:changed'
   }
+};
+
+// Toast Configuration (consolidated from constants/index.js)
+export const TOAST_TYPES = {
+  SUCCESS: 'success',
+  ERROR: 'error',
+  INFO: 'info',
+  WARNING: 'warning'
+};
+
+export const TOAST_DURATION = 5000;
+
+// Application Configuration (consolidated from constants/index.js)
+export const APP_CONFIG = {
+  name: 'React Firebase User Management',
+  version: '1.0.0'
 };
 
 // Timeouts and Intervals

@@ -3,6 +3,8 @@
  * Common utility functions used throughout the application
  */
 
+import { logger } from './logger';
+
 export const helpers = {
   // Generate unique ID
   generateId: (prefix = '') => {
@@ -294,7 +296,7 @@ export const helpers = {
         localStorage.setItem(key, JSON.stringify(item));
         return true;
       } catch (error) {
-        console.error('Error setting localStorage item:', error);
+        logger.error('Error setting localStorage item:', error);
         return false;
       }
     },
@@ -315,7 +317,7 @@ export const helpers = {
         
         return item.value;
       } catch (error) {
-        console.error('Error getting localStorage item:', error);
+        logger.error('Error getting localStorage item:', error);
         return defaultValue;
       }
     },
@@ -326,7 +328,7 @@ export const helpers = {
         localStorage.removeItem(key);
         return true;
       } catch (error) {
-        console.error('Error removing localStorage item:', error);
+        logger.error('Error removing localStorage item:', error);
         return false;
       }
     },
@@ -337,7 +339,7 @@ export const helpers = {
         localStorage.clear();
         return true;
       } catch (error) {
-        console.error('Error clearing localStorage:', error);
+        logger.error('Error clearing localStorage:', error);
         return false;
       }
     }

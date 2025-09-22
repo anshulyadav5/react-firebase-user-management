@@ -13,6 +13,7 @@ import {
 import { auth } from '../firebase/config';
 import { UserService } from '../services/userService';
 import { User } from '../models/User';
+import { logger } from '../utils';
 
 const AuthContext = createContext();
 
@@ -59,7 +60,7 @@ export function AuthProvider({ children }) {
       setUserProfile(existingUser);
       return existingUser;
     } catch (error) {
-      console.error('Error creating/updating user profile:', error);
+      logger.error('Error creating/updating user profile:', error);
       return null;
     }
   }
@@ -175,7 +176,7 @@ export function AuthProvider({ children }) {
           const profile = await UserService.getUserById(user.uid);
           setUserProfile(profile);
         } catch (error) {
-          console.error('Error loading user profile:', error);
+          logger.error('Error loading user profile:', error);
           setUserProfile(null);
         }
       } else {

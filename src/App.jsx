@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'r
 import { AuthProvider } from './contexts/AuthContext';
 import { useAuth } from './hooks/useAuth';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import Auth from './components/Auth';
 import Toast from './components/ui/Toast';
 import LoadingSpinner from './components/ui/LoadingSpinner';
@@ -13,9 +14,9 @@ const Profile = React.lazy(() => import('./components/Profile'));
 const EmailComposer = React.lazy(() => import('./components/EmailComposer'));
 const UserManagement = React.lazy(() => import('./components/UserManagement'));
 const DatabaseManager = React.lazy(() => import('./components/DatabaseManager'));
-import { emailService } from './utils/emailService';
-import { profileService } from './utils/profileService';
-import { ROUTES, TOAST_TYPES } from './constants';
+const Landing = React.lazy(() => import('./components/Landing'));
+import { DatabaseService } from './services/databaseService';
+import { ROUTES, TOAST_TYPES } from './utils/constants';
 import './App.css';
 
 // Page title configuration
@@ -64,8 +65,8 @@ function AppContent() {
 
   const handleSendEmail = async (emailData) => {
     try {
-      const result = await emailService.sendEmail(emailData);
-      showToast(result.message, TOAST_TYPES.SUCCESS);
+      const result = await DatabaseService.createEmail(emailData);
+      showToast('Email sent successfully', TOAST_TYPES.SUCCESS);
       return result;
     } catch (error) {
       showToast(error.message, TOAST_TYPES.ERROR);
@@ -85,7 +86,7 @@ function AppContent() {
   };
 
   return (
-    <div className="app-container min-h-screen bg-gray-50">
+    <div className="d-flex flex-column min-vh-100">
       <PageTitle />
       <Navbar />
       
@@ -97,32 +98,36 @@ function AppContent() {
         />
       )}
       
-      <main className="main-content pt-16">{/* Add padding-top to account for fixed navbar */}
-        {!currentUser ? (
-          <div className="form-container">
-            <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-              <div className="max-w-md w-full space-y-8">
-                <div className="text-center">
-                  <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">
-                    Welcome Back
-                  </h1>
-                  <p className="text-sm sm:text-base text-gray-600">
-                    Sign in to your account to continue
-                  </p>
-                </div>
-                <Auth />
-              </div>
-            </div>
+      <main className="flex-grow-1">
+        <Suspense fallback={
+          <div className="d-flex align-items-center justify-content-center min-vh-100">
+            <LoadingSpinner size="large" text="Loading..." />
           </div>
-        ) : (
-          <div className="authenticated-content">
-            <Suspense fallback={
-              <div className="flex items-center justify-center min-h-screen">
-                <LoadingSpinner size="large" text="Loading..." />
+        }>
+          <Routes>
+            {/* Public routes */}
+            <Route path={ROUTES.HOME} element={<Landing />} />
+            <Route path={ROUTES.AUTH} element={
+              <div className="container-fluid">
+                <div className="min-vh-100 d-flex align-items-center justify-content-center py-5">
+                  <div className="col-12 col-md-6 col-lg-4">
+                    <div className="text-center mb-4">
+                      <h1 className="display-5 fw-bold text-dark mb-3">
+                        Welcome Back
+                      </h1>
+                      <p className="text-muted">
+                        Sign in to your account to continue
+                      </p>
+                    </div>
+                    <Auth />
+                  </div>
+                </div>
               </div>
-            }>
-              <Routes>
-                <Route path={ROUTES.HOME} element={<Navigate to={ROUTES.DASHBOARD} replace />} />
+            } />
+            
+            {/* Protected routes - only show if user is authenticated */}
+            {currentUser && (
+              <>
                 <Route 
                   path={ROUTES.DASHBOARD} 
                   element={
@@ -156,28 +161,20 @@ function AppContent() {
                   path="/database" 
                   element={<DatabaseManager />} 
                 />
-                <Route path="*" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
-              </Routes>
-            </Suspense>
-          </div>
-        )}
+              </>
+            )}
+            
+            {/* Fallback routes */}
+            <Route path="*" element={
+              currentUser ? 
+                <Navigate to={ROUTES.DASHBOARD} replace /> : 
+                <Navigate to={ROUTES.HOME} replace />
+            } />
+          </Routes>
+        </Suspense>
       </main>
       
-      {/* Footer */}
-      <footer className="bg-white border-t border-gray-200 mt-auto">
-        <div className="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row justify-between items-center text-sm text-gray-500">
-            <p>&copy; 2024 User Management System. All rights reserved.</p>
-            <div className="flex space-x-4 mt-2 sm:mt-0">
-              <span>Secure</span>
-              <span>•</span>
-              <span>Responsive</span>
-              <span>•</span>
-              <span>Modern</span>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

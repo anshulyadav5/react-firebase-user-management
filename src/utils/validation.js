@@ -3,6 +3,10 @@
  * Reusable validation functions for forms and data
  */
 
+import { auth, db } from '../firebase/config';
+import { doc, getDoc } from 'firebase/firestore';
+import { logger } from './logger';
+
 export class ValidationError extends Error {
   constructor(message, field = null) {
     super(message);
@@ -148,7 +152,7 @@ export class ErrorHandler {
   }
 
   static handleFirestoreError(error) {
-    console.error('Firestore Error:', error);
+    logger.error('Firestore Error:', error);
     
     switch (error.code) {
       case 'permission-denied':
@@ -188,7 +192,7 @@ export class ErrorHandler {
         this.handleFirestoreError(error);
       }
       
-      console.error(errorMessage, error);
+      logger.error(errorMessage, error);
       throw new Error(`${errorMessage}: ${error.message}`);
     }
   }

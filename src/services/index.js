@@ -2,4 +2,4 @@
 export { AuthService } from './authService';
 export { FirestoreService } from './firestoreService';
 export { UserService } from './userService';
-export { emailService } from '../utils/emailService';
+export { DatabaseService } from './databaseService';

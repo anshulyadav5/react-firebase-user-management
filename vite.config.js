@@ -29,11 +29,10 @@ export default defineConfig({
             './src/services/firestoreService.js',
             './src/services/functionsService.js',
             './src/services/userService.js',
-            './src/utils/emailService.js',
-            './src/utils/profileService.js',
             './src/utils/validation.js',
             './src/utils/helpers.js',
-            './src/utils/formatters.js'
+            './src/utils/formatters.js',
+            './src/utils/logger.js'
           ]
         }
       }

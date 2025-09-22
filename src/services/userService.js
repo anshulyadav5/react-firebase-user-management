@@ -3,6 +3,28 @@
  * Handles user-related operations using Firebase Functions
  */
 
+import { 
+  collection, 
+  doc, 
+  getDoc, 
+  getDocs, 
+  addDoc, 
+  updateDoc, 
+  deleteDoc, 
+  query, 
+  where, 
+  orderBy, 
+  limit, 
+  startAfter,
+  writeBatch,
+  increment,
+  serverTimestamp
+} from 'firebase/firestore';
+import { db } from '../firebase/config';
+import { User } from '../models/User';
+import { ErrorHandler } from '../utils/validation';
+import { logger } from '../utils';
+
 export class UserService {
   /**
    * Create a new user profile
@@ -24,7 +46,7 @@ export class UserService {
         throw new Error(result.error);
       }
     } catch (error) {
-      console.error('Error creating user:', error);
+      logger.error('Error creating user:', error);
       return { success: false, error: error.message };
     }
   }
@@ -43,7 +65,7 @@ export class UserService {
         throw new Error(result.error);
       }
     } catch (error) {
-      console.error('Error getting user:', error);
+      logger.error('Error getting user:', error);
       return { success: false, error: error.message };
     }
   }
@@ -62,7 +84,7 @@ export class UserService {
         throw new Error(result.error);
       }
     } catch (error) {
-      console.error('Error updating user:', error);
+      logger.error('Error updating user:', error);
       return { success: false, error: error.message };
     }
   }
@@ -81,7 +103,7 @@ export class UserService {
         throw new Error(result.error);
       }
     } catch (error) {
-      console.error('Error deleting user:', error);
+      logger.error('Error deleting user:', error);
       return { success: false, error: error.message };
     }
   }
@@ -100,7 +122,7 @@ export class UserService {
         throw new Error(result.error);
       }
     } catch (error) {
-      console.error('Error getting users:', error);
+      logger.error('Error getting users:', error);
       return { success: false, error: error.message };
     }
   }
@@ -119,7 +141,7 @@ export class UserService {
         throw new Error(result.error);
       }
     } catch (error) {
-      console.error('Error searching users:', error);
+      logger.error('Error searching users:', error);
       return { success: false, error: error.message };
     }
   }
@@ -163,7 +185,7 @@ export class UserService {
         return null;
       }
     } catch (error) {
-      console.error('Error getting user by email:', error);
+      logger.error('Error getting user by email:', error);
       throw new Error(`Failed to get user by email: ${error.message}`);
     }
   }

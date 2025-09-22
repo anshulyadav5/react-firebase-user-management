@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { logger } from '../utils';
 
 /**
  * Custom hook for form handling
@@ -109,7 +110,7 @@ export const useForm = (initialValues = {}, validationSchema = null, onSubmit = 
       try {
         await onSubmit(values);
       } catch (error) {
-        console.error('Form submission error:', error);
+        logger.error('Form submission error:', error);
       }
     }
 

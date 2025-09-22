@@ -67,40 +67,97 @@ export class DatabaseService {
     return await FirestoreService.search(this.COLLECTIONS.USERS, 'displayName', searchTerm);
   }
 
-  // Email Operations
+  // Email Operations (consolidated from utils/emailService.js)
   static async createEmail(emailData) {
-    const email = {
-      ...emailData,
-      status: 'draft',
-      sentAt: null,
-      deliveredAt: null,
-      openedAt: null,
-      clickedAt: null
-    };
-    return await FirestoreService.create(this.COLLECTIONS.EMAILS, email);
+    return ErrorHandler.safeExecute(async () => {
+      const email = {
+        ...emailData,
+        timestamp: serverTimestamp(),
+        status: emailData.status || 'sent',
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+      return await FirestoreService.create(this.COLLECTIONS.EMAILS, email);
+    }, 'Failed to create email');
   }
 
   static async getEmailById(emailId) {
-    return await FirestoreService.getById(this.COLLECTIONS.EMAILS, emailId);
+    return ErrorHandler.safeExecute(async () => {
+      return await FirestoreService.getById(this.COLLECTIONS.EMAILS, emailId);
+    }, 'Failed to get email');
   }
 
   static async updateEmail(emailId, updates) {
-    return await FirestoreService.update(this.COLLECTIONS.EMAILS, emailId, updates);
+    return ErrorHandler.safeExecute(async () => {
+      return await FirestoreService.update(this.COLLECTIONS.EMAILS, emailId, {
+        ...updates,
+        updatedAt: serverTimestamp()
+      });
+    }, 'Failed to update email');
   }
 
   static async deleteEmail(emailId) {
-    return await FirestoreService.delete(this.COLLECTIONS.EMAILS, emailId);
+    return ErrorHandler.safeExecute(async () => {
+      return await FirestoreService.delete(this.COLLECTIONS.EMAILS, emailId);
+    }, 'Failed to delete email');
   }
 
   static async getUserEmails(userId, options = {}) {
-    const whereConditions = [{ field: 'userId', operator: '==', value: userId }];
-    return await FirestoreService.getAll(this.COLLECTIONS.EMAILS, {
-      ...options,
-      whereConditions
-    });
+    return ErrorHandler.safeExecute(async () => {
+      const queryOptions = {
+        where: [['userId', '==', userId]],
+        orderBy: [['timestamp', 'desc']],
+        ...options
+      };
+      return await FirestoreService.query(this.COLLECTIONS.EMAILS, queryOptions);
+    }, 'Failed to get user emails');
   }
 
-  // Project Operations
+  static async updateEmailStatus(emailId, status) {
+    return ErrorHandler.safeExecute(async () => {
+      return await FirestoreService.update(this.COLLECTIONS.EMAILS, emailId, {
+        status,
+        updatedAt: serverTimestamp()
+      });
+    }, 'Failed to update email status');
+  }
+
+  // User Profile Operations (consolidated from utils/profileService.js)
+  static async saveUserProfile(userId, profileData) {
+    return ErrorHandler.safeExecute(async () => {
+      return await FirestoreService.update(this.COLLECTIONS.USERS, userId, {
+        ...profileData,
+        updatedAt: serverTimestamp()
+      });
+    }, 'Failed to save user profile');
+  }
+
+  static async uploadProfilePicture(userId, photoURL) {
+    return ErrorHandler.safeExecute(async () => {
+      return await FirestoreService.update(this.COLLECTIONS.USERS, userId, {
+        photoURL,
+        updatedAt: serverTimestamp()
+      });
+    }, 'Failed to update profile picture');
+  }
+
+  static async deleteProfilePicture(userId) {
+    return ErrorHandler.safeExecute(async () => {
+      return await FirestoreService.update(this.COLLECTIONS.USERS, userId, {
+        photoURL: null,
+        updatedAt: serverTimestamp()
+      });
+    }, 'Failed to delete profile picture');
+  }
+
+  static async updateUserStats(userId, stats) {
+    return ErrorHandler.safeExecute(async () => {
+      return await FirestoreService.update(this.COLLECTIONS.USERS, userId, {
+        stats,
+        updatedAt: serverTimestamp()
+      });
+    }, 'Failed to update user stats');
+  }
   static async createProject(projectData) {
     return ErrorHandler.safeExecute(async () => {
       const validationErrors = DatabaseValidation.validateProject(projectData);

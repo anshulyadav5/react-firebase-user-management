@@ -1,8 +1,8 @@
-// Utilities Barrel Export
-export { validation } from './validation';
-export { formatters } from './formatters';
-export { helpers } from './helpers';
+// Utility functions and helpers
 export * from './constants';
+export * from './formatters';
+export * from './helpers';
+export * from './validation';
 
-// Re-export emailService for backward compatibility
-export { default as emailService } from './emailService';
+// Logger utility
+export { default as logger } from './logger';

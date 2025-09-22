@@ -6,6 +6,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import { useNavigate } from 'react-router-dom';
+import { logger } from '../utils';
 import { 
   collection, 
   getDocs, 
@@ -64,7 +65,7 @@ const DatabaseManager = () => {
         setStats(result.data);
       }
     } catch (err) {
-      console.error('Failed to load stats:', err);
+      logger.error('Failed to load stats:', err);
     }
   };
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { TOAST_DURATION, TOAST_TYPES } from '../../constants';
+import { TOAST_DURATION, TOAST_TYPES } from '../../utils/constants';
 
 function Toast({ message, type, onClose }) {
   React.useEffect(() => {
