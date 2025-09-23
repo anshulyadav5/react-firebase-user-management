@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ROUTES } from '../constants';
 
 const Navbar = () => {
@@ -57,48 +58,23 @@ const Navbar = () => {
   const navigationItems = [
     {
       name: 'Dashboard',
-      path: ROUTES.DASHBOARD,
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-        </svg>
-      )
+      path: ROUTES.DASHBOARD
     },
     {
       name: 'Compose',
-      path: ROUTES.COMPOSE,
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-        </svg>
-      )
+      path: ROUTES.COMPOSE
     },
     {
       name: 'Users',
-      path: ROUTES.USER_MANAGEMENT,
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
-        </svg>
-      )
+      path: ROUTES.USER_MANAGEMENT
     },
     {
       name: 'Database',
-      path: '/database',
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
-        </svg>
-      )
+      path: '/database'
     },
     {
       name: 'Profile',
-      path: ROUTES.PROFILE,
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-        </svg>
-      )
+      path: ROUTES.PROFILE
     }
   ];
 
@@ -112,9 +88,7 @@ const Navbar = () => {
             <div className="flex items-center">
               <div className="flex-shrink-0 flex items-center">
                 <div className="w-10 h-10 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg ring-2 ring-white/20">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
+                  <span className="text-white font-bold">E</span>
                 </div>
                 <div>
                   <h1 className={`text-2xl font-bold transition-colors duration-300 ${
@@ -148,9 +122,7 @@ const Navbar = () => {
           <div className="flex items-center space-x-3 sm:space-x-4">
             <div className="flex-shrink-0">
               <div className="w-12 h-12 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg ring-2 ring-blue-100 hover:ring-blue-200 transition-all duration-300">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
+                <span className="text-white font-bold text-lg">E</span>
               </div>
             </div>
             <div className="hidden xs:block sm:block">
@@ -173,11 +145,6 @@ const Navbar = () => {
                     : 'text-gray-600 hover:text-blue-600 hover:bg-white/80 hover:shadow-lg hover:scale-105'
                 }`}
               >
-                <span className={`text-lg transition-transform duration-300 ${
-                  isActiveRoute(item.path) ? 'scale-110' : 'group-hover:scale-110'
-                }`}>
-                  {item.icon}
-                </span>
                 <span className="hidden lg:inline-block font-medium">{item.name}</span>
                 {isActiveRoute(item.path) && (
                   <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-white rounded-full"></div>
@@ -195,13 +162,11 @@ const Navbar = () => {
               aria-label="Toggle mobile menu"
               aria-expanded={isMobileMenuOpen}
             >
-              <svg className={`w-5 h-5 text-blue-600 transition-transform duration-300 ${isMobileMenuOpen ? 'rotate-90' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                {isMobileMenuOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
+              {isMobileMenuOpen ? (
+                <span className="text-blue-600 font-bold text-lg">×</span>
+              ) : (
+                <span className="text-blue-600 font-bold text-lg">☰</span>
+              )}
             </button>
 
             {/* User Profile Section */}
@@ -224,9 +189,7 @@ const Navbar = () => {
                 onClick={handleLogout}
                 className="group flex items-center space-x-2 px-4 py-2.5 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white rounded-xl font-semibold text-sm transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-red-500/25 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
               >
-                <svg className="w-4 h-4 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                </svg>
+                <span className="text-red-500 font-bold">↗</span>
                 <span className="hidden lg:inline-block">Logout</span>
               </button>
             </div>
@@ -264,10 +227,6 @@ const Navbar = () => {
                   }`}
                 >
                   <span className={`text-xl transition-transform duration-300 ${
-                    isActiveRoute(item.path) ? 'scale-110' : ''
-                  }`}>
-                    {item.icon}
-                  </span>
                   <span className="text-base">{item.name}</span>
                 </button>
               ))}
@@ -277,9 +236,7 @@ const Navbar = () => {
                 onClick={handleLogout}
                 className="w-full flex items-center space-x-4 px-4 py-3.5 mt-6 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white rounded-xl font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-red-500/25 hover:scale-[1.02]"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                </svg>
+                <LogoutIcon className="w-5 h-5" />
                 <span className="text-base">Logout</span>
               </button>
             </div>

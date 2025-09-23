@@ -13,28 +13,28 @@ const Dashboard = () => {
 
   const [activities] = useState([
     {
-      icon: <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>,
+      icon: <UserIcon className="w-5 h-5" />,
       title: 'Profile Updated',
       description: 'You updated your profile information',
       time: '2 hours ago',
       type: 'success'
     },
     {
-      icon: <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>,
+      icon: <EmailIcon className="w-5 h-5" />,
       title: 'Email Sent',
       description: 'Welcome email sent successfully',
       time: '1 day ago',
       type: 'info'
     },
     {
-      icon: <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>,
+      icon: <CheckIcon className="w-5 h-5" />,
       title: 'Account Verified',
       description: 'Your account has been successfully verified',
       time: '2 days ago',
       type: 'success'
     },
     {
-      icon: <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>,
+      icon: <PlusIcon className="w-5 h-5" />,
       title: 'Welcome!',
       description: 'Welcome to your new dashboard',
       time: '3 days ago',
@@ -111,9 +111,7 @@ const Dashboard = () => {
         <div className="text-center py-12 mb-10 bg-white/40 backdrop-blur-xl rounded-3xl border border-white/30 shadow-2xl ring-1 ring-white/20">
           <div className="flex justify-center mb-6">
             <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-4 rounded-2xl shadow-2xl ring-4 ring-white/20">
-              <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-              </svg>
+              <DatabaseIcon className="w-8 h-8 text-white" />
             </div>
           </div>
           <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent mb-4">Dashboard</h1>
@@ -136,18 +134,14 @@ const Dashboard = () => {
           {/* Navigation Buttons */}
           <div className="flex flex-col sm:flex-row gap-4">
             <button className="group bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-6 py-3 rounded-xl transition-all duration-300 flex items-center justify-center shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 hover:scale-105">
-              <svg className="mr-3 w-5 h-5 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-              </svg>
+              <DatabaseIcon className="mr-3 w-5 h-5 group-hover:scale-110 transition-transform duration-200" />
               <span className="font-semibold">Overview</span>
             </button>
             <button 
               onClick={() => navigate('/compose')}
               className="group bg-white/50 backdrop-blur-sm hover:bg-white/70 text-gray-700 border-2 border-white/30 hover:border-white/50 px-6 py-3 rounded-xl transition-all duration-300 flex items-center justify-center shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 hover:scale-105"
             >
-              <svg className="mr-3 w-5 h-5 text-gray-600 group-hover:text-blue-600 group-hover:scale-110 transition-all duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
+              <EditIcon className="mr-3 w-5 h-5 text-gray-600 group-hover:text-blue-600 group-hover:scale-110 transition-all duration-200" />
               <span className="hidden sm:inline font-semibold">Compose Email</span>
               <span className="sm:hidden font-semibold">Compose</span>
             </button>
@@ -155,9 +149,6 @@ const Dashboard = () => {
               onClick={() => navigate('/profile')}
               className="group bg-white/50 backdrop-blur-sm hover:bg-white/70 text-gray-700 border-2 border-white/30 hover:border-white/50 px-6 py-3 rounded-xl transition-all duration-300 flex items-center justify-center shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 hover:scale-105"
             >
-              <svg className="mr-3 w-5 h-5 text-gray-600 group-hover:text-blue-600 group-hover:scale-110 transition-all duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-              </svg>
               <span className="hidden sm:inline font-semibold">View Profile</span>
               <span className="sm:hidden font-semibold">Profile</span>
             </button>
@@ -173,11 +164,7 @@ const Dashboard = () => {
               <StatCard
                 title="Emails Sent"
                 value={stats.emailsSent}
-                icon={
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                }
+                icon={<EmailIcon className="w-6 h-6" />}
                 color="blue"
               />
             </div>
@@ -185,11 +172,7 @@ const Dashboard = () => {
               <StatCard
                 title="Last Login"
                 value={stats.lastLogin}
-                icon={
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                }
+                icon={<EmailIcon className="w-6 h-6" />}
                 color="green"
               />
             </div>
@@ -197,11 +180,7 @@ const Dashboard = () => {
               <StatCard
                 title="Account Status"
                 value={stats.userStatus}
-                icon={
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                }
+                icon={<CheckIcon className="w-6 h-6" />}
                 color="purple"
               />
             </div>
@@ -223,9 +202,7 @@ const Dashboard = () => {
               <div className="bg-white/70 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-white/40 hover:shadow-xl hover:bg-white/80 transition-all duration-300 group hover:scale-105">
                 <div className="flex items-center mb-3">
                   <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl flex items-center justify-center mr-4 flex-shrink-0 w-10 h-10 shadow-lg group-hover:shadow-xl group-hover:scale-110 transition-all duration-200 ring-2 ring-white/30">
-                    <svg className="text-blue-600 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
+                    <EmailIcon className="text-blue-600 w-5 h-5" />
                   </div>
                   <h4 className="font-bold text-gray-900 text-base mb-0">Quick Actions</h4>
                 </div>
@@ -235,9 +212,7 @@ const Dashboard = () => {
               <div className="bg-white/70 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-white/40 hover:shadow-xl hover:bg-white/80 transition-all duration-300 group hover:scale-105">
                 <div className="flex items-center mb-3">
                   <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl flex items-center justify-center mr-4 flex-shrink-0 w-10 h-10 shadow-lg group-hover:shadow-xl group-hover:scale-110 transition-all duration-200 ring-2 ring-white/30">
-                    <svg className="text-green-600 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
+                    <CheckIcon className="text-green-600 w-5 h-5" />
                   </div>
                   <h4 className="font-bold text-gray-900 text-base mb-0">Account Status</h4>
                 </div>
@@ -253,9 +228,7 @@ const Dashboard = () => {
           <div className="bg-white/60 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/30 p-8 ring-1 ring-white/20 hover:bg-white/70 transition-all duration-300">
             <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
               <div className="bg-gradient-to-br from-blue-50 to-indigo-100 p-2 rounded-xl mr-3 shadow-lg ring-2 ring-white/30">
-                <svg className="w-6 h-6 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+                <CheckIcon className="w-6 h-6 text-blue-600 flex-shrink-0" />
               </div>
               Recent Activity
             </h3>
@@ -273,3 +246,34 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
+
+const quickStats = [
+  {
+    title: "Total Users",
+    value: users.length,
+    icon: <UserIcon className="w-5 h-5" />,
+    color: "bg-blue-500",
+    textColor: "text-blue-600"
+  },
+  {
+    title: "Emails Sent",
+    value: "1,234",
+    icon: <EmailIcon className="w-5 h-5" />,
+    color: "bg-green-500",
+    textColor: "text-green-600"
+  },
+  {
+    title: "Active Sessions",
+    value: "89",
+    icon: <CheckIcon className="w-5 h-5" />,
+    color: "bg-purple-500",
+    textColor: "text-purple-600"
+  },
+  {
+    title: "New Signups",
+    value: "23",
+    icon: <PlusIcon className="w-5 h-5" />,
+    color: "bg-orange-500",
+    textColor: "text-orange-600"
+  }
+];

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { useNavigate } from 'react-router-dom';
 
 const Profile = () => {
   const { currentUser, updateUserProfile } = useAuth();
@@ -101,7 +101,7 @@ const Profile = () => {
                 className="text-blue-600 hover:text-blue-700 text-lg sm:text-xl flex-shrink-0 p-2 min-h-[44px] min-w-[44px] flex items-center justify-center"
                 title="Edit"
               >
-                ✏️
+                <EditIcon className="w-4 h-4" />
               </button>
             )}
           </div>
@@ -109,7 +109,7 @@ const Profile = () => {
       </div>
       {field === 'email' && (
         <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 mt-2">
-          ✓ Verified
+          <CheckIcon className="w-3 h-3 mr-1" /> Verified
         </span>
       )}
     </div>
@@ -121,9 +121,7 @@ const Profile = () => {
       <div className="text-center py-4 sm:py-6 lg:py-8 mb-4 sm:mb-6 lg:mb-8 bg-white/60 backdrop-blur-xl rounded-3xl mx-2 sm:mx-0 border border-white/30 shadow-2xl ring-1 ring-white/20">
         <div className="flex items-center justify-center mb-2 sm:mb-3">
           <div className="bg-gradient-to-br from-blue-50 to-indigo-100 p-3 rounded-2xl mr-3 shadow-lg ring-2 ring-white/30">
-            <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-            </svg>
+            <UserIcon className="w-8 h-8 text-blue-600" />
           </div>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent px-4">Profile</h1>
         </div>
@@ -144,9 +142,7 @@ const Profile = () => {
           onClick={() => navigate('/dashboard')}
           className="bg-white/70 backdrop-blur-sm text-gray-700 hover:bg-white/90 hover:text-gray-900 focus:ring-blue-500 inline-flex items-center justify-center font-medium rounded-2xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed px-6 py-3 text-sm w-full sm:w-auto min-h-[44px] shadow-lg border border-white/40 hover:shadow-xl hover:scale-105 group"
         >
-          <svg className="w-4 h-4 mr-2 flex-shrink-0 group-hover:rotate-12 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
+          <ArrowLeftIcon className="w-4 h-4 mr-2 flex-shrink-0 group-hover:rotate-12 transition-transform duration-200" />
           <span className="truncate">Back to Dashboard</span>
         </button>
       </div>
@@ -169,10 +165,7 @@ const Profile = () => {
               )}
             </div>
             <button className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white hover:from-blue-600 hover:to-indigo-700 focus:ring-blue-500 inline-flex items-center justify-center font-medium rounded-2xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed px-6 py-3 text-sm w-full min-h-[44px] shadow-lg hover:shadow-xl hover:scale-105 group">
-              <svg className="w-4 h-4 mr-2 flex-shrink-0 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
+              <CameraIcon className="w-4 h-4 mr-2 flex-shrink-0 group-hover:scale-110 transition-transform duration-200" />
               <span className="truncate">Change Photo</span>
             </button>
           </div>
@@ -181,9 +174,7 @@ const Profile = () => {
           <div className="bg-white/60 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/30 p-6 ring-1 ring-white/20 hover:bg-white/70 transition-all duration-300 mt-4 sm:mt-6 animate-slide-in" style={{animationDelay: '0.1s'}}>
             <h3 className="text-base sm:text-lg lg:text-xl font-semibold text-gray-800 mb-3 sm:mb-4 flex items-center">
               <div className="bg-gradient-to-br from-blue-50 to-indigo-100 p-2 rounded-xl mr-3 shadow-lg ring-2 ring-white/30">
-                <svg className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
+                <ChartIcon className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 flex-shrink-0" />
               </div>
               <span className="truncate">Account Stats</span>
             </h3>
@@ -219,9 +210,7 @@ const Profile = () => {
           <div className="bg-white/60 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/30 p-6 ring-1 ring-white/20 hover:bg-white/70 transition-all duration-300 animate-slide-in" style={{animationDelay: '0.2s'}}>
             <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-gray-800 mb-4 sm:mb-6 flex items-center">
               <div className="bg-gradient-to-br from-blue-50 to-indigo-100 p-2 rounded-xl mr-3 shadow-lg ring-2 ring-white/30">
-                <svg className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
+                <UserIcon className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600 flex-shrink-0" />
               </div>
               <span className="truncate">Personal Information</span>
             </h3>
@@ -260,9 +249,7 @@ const Profile = () => {
           <div className="bg-white/60 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/30 p-6 ring-1 ring-white/20 hover:bg-white/70 transition-all duration-300 mt-6 animate-slide-in" style={{animationDelay: '0.3s'}}>
             <h3 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6 flex items-center">
               <div className="bg-gradient-to-br from-blue-50 to-indigo-100 p-2 rounded-xl mr-3 shadow-lg ring-2 ring-white/30">
-                <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                </svg>
+                <LockIcon className="w-6 h-6 text-blue-600" />
               </div>
               Security Settings
             </h3>
@@ -271,9 +258,7 @@ const Profile = () => {
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-4 bg-white/60 backdrop-blur-sm border border-white/40 rounded-2xl hover:bg-white/80 hover:shadow-lg transition-all duration-300 gap-4 sm:gap-0 group">
                 <div className="flex items-center flex-1">
                   <div className="w-10 h-10 bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl flex items-center justify-center mr-4 shadow-lg ring-2 ring-white/30 group-hover:scale-110 transition-transform duration-200">
-                    <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-                    </svg>
+                    <KeyIcon className="w-5 h-5 text-blue-600" />
                   </div>
                   <div>
                     <h4 className="font-medium text-gray-800">Password</h4>
@@ -288,9 +273,7 @@ const Profile = () => {
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-4 bg-white/60 backdrop-blur-sm border border-white/40 rounded-2xl hover:bg-white/80 hover:shadow-lg transition-all duration-300 gap-4 sm:gap-0 group">
                 <div className="flex items-center flex-1">
                   <div className="w-10 h-10 bg-gradient-to-br from-green-50 to-green-100 rounded-2xl flex items-center justify-center mr-4 shadow-lg ring-2 ring-white/30 group-hover:scale-110 transition-transform duration-200">
-                    <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
+                    <ShieldIcon className="w-5 h-5 text-green-600" />
                   </div>
                   <div>
                     <h4 className="font-medium text-gray-800">Two-Factor Authentication</h4>

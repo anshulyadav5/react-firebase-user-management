@@ -4,9 +4,17 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { DatabaseService } from '../services/databaseService';
-import { DatabaseModels } from '../models/Database';
-import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '../hooks/useAuth';
+import { useNavigate } from 'react-router-dom';
+import { 
+  collection, 
+  getDocs, 
+  doc, 
+  deleteDoc, 
+  addDoc, 
+  updateDoc 
+} from 'firebase/firestore';
+import { db } from '../firebase/config';
 
 const DatabaseManager = () => {
   const { currentUser } = useAuth();
@@ -221,9 +229,7 @@ const DatabaseManager = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <div className="p-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl shadow-lg">
-                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
-                </svg>
+                <DatabaseIcon className="w-8 h-8 text-white" />
               </div>
               <div>
                 <h1 className="text-3xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-purple-800 bg-clip-text text-transparent">
@@ -236,9 +242,7 @@ const DatabaseManager = () => {
               onClick={handleCreate}
               className="group px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 flex items-center gap-3 shadow-lg hover:shadow-xl hover:scale-105"
             >
-              <svg className="w-5 h-5 group-hover:rotate-90 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-              </svg>
+              <PlusIcon className="w-5 h-5 group-hover:rotate-90 transition-transform duration-200" />
               Create New Record
             </button>
           </div>
@@ -247,9 +251,7 @@ const DatabaseManager = () => {
         {/* Enhanced Collection Tabs */}
         <div className="bg-white/60 backdrop-blur-xl rounded-2xl shadow-lg border border-white/20 ring-1 ring-gray-900/5 p-6 mb-8">
           <div className="flex items-center space-x-3 mb-4">
-            <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-            </svg>
+            <FolderIcon className="w-5 h-5 text-gray-600" />
             <h2 className="text-lg font-semibold text-gray-800">Collections</h2>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -283,9 +285,7 @@ const DatabaseManager = () => {
           <div className="mb-8 p-4 bg-red-50/80 backdrop-blur-sm border border-red-200/50 rounded-xl shadow-lg">
             <div className="flex items-start space-x-3">
               <div className="flex-shrink-0 p-1">
-                <svg className="h-5 w-5 text-red-500" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-                </svg>
+                <AlertIcon className="h-5 w-5 text-red-500" />
               </div>
               <div className="flex-1">
                 <h3 className="text-sm font-medium text-red-800">Error</h3>
@@ -295,9 +295,7 @@ const DatabaseManager = () => {
                 onClick={() => setError(null)}
                 className="flex-shrink-0 p-1 text-red-400 hover:text-red-600 transition-colors duration-200"
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
+                <CloseIcon className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -316,9 +314,7 @@ const DatabaseManager = () => {
           ) : data.length === 0 ? (
             <div className="text-center py-16">
               <div className="mx-auto w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-                <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
-                </svg>
+                <InboxIcon className="w-8 h-8 text-gray-400" />
               </div>
               <h3 className="text-lg font-medium text-gray-900 mb-2">No Records Found</h3>
               <p className="text-gray-500">No data found for {activeCollection} collection</p>
@@ -329,26 +325,20 @@ const DatabaseManager = () => {
                 <thead className="bg-gradient-to-r from-gray-50 to-blue-50/50 backdrop-blur-sm">
                   <tr>
                     <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider flex items-center space-x-2">
-                      <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
-                      </svg>
+                      <HashIcon className="w-4 h-4 text-gray-500" />
                       <span>ID</span>
                     </th>
                     {Object.keys(data[0] || {}).slice(0, 5).map(key => (
                       <th key={key} className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                         <div className="flex items-center space-x-2">
-                          <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                          </svg>
+                          <DocumentIcon className="w-4 h-4 text-gray-400" />
                           <span>{key}</span>
                         </div>
                       </th>
                     ))}
                     <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                       <div className="flex items-center space-x-2">
-                        <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
-                        </svg>
+                        <DotsIcon className="w-4 h-4 text-gray-400" />
                         <span>Actions</span>
                       </div>
                     </th>
@@ -376,28 +366,21 @@ const DatabaseManager = () => {
                             className="group/btn inline-flex items-center px-3 py-2 text-xs font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition-all duration-200 hover:scale-105 focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 gap-2"
                             onClick={() => handleView(item)}
                           >
-                            <svg className="w-3 h-3 group-hover/btn:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                            </svg>
+                            <EyeIcon className="w-3 h-3 group-hover/btn:scale-110 transition-transform duration-200" />
                             View
                           </button>
                           <button
                             className="group/btn inline-flex items-center px-3 py-2 text-xs font-medium text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg transition-all duration-200 hover:scale-105 focus:ring-2 focus:ring-gray-500 focus:ring-offset-1 gap-2"
                             onClick={() => handleEdit(item)}
                           >
-                            <svg className="w-3 h-3 group-hover/btn:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                            </svg>
+                            <EditIcon className="w-3 h-3 group-hover/btn:scale-110 transition-transform duration-200" />
                             Edit
                           </button>
                           <button
                             className="group/btn inline-flex items-center px-3 py-2 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-all duration-200 hover:scale-105 focus:ring-2 focus:ring-red-500 focus:ring-offset-1 gap-2"
                             onClick={() => handleDelete(item)}
                           >
-                            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                            </svg>
+                            <TrashIcon className="w-3 h-3" />
                             Delete
                           </button>
                         </div>
@@ -422,9 +405,7 @@ const DatabaseManager = () => {
                 <div className="flex items-center justify-between mb-6">
                   <div className="flex items-center space-x-3">
                     <div className="p-2 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl shadow-lg">
-                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
-                      </svg>
+                      <DatabaseIcon className="w-6 h-6 text-white" />
                     </div>
                     <h3 className="text-xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
                       {modalMode === 'create' ? 'Create' : modalMode === 'edit' ? 'Edit' : 'View'} {activeCollection.slice(0, -1)}
@@ -435,9 +416,7 @@ const DatabaseManager = () => {
                     className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-300 transition-all duration-200 hover:scale-105"
                     onClick={() => setShowModal(false)}
                   >
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                    </svg>
+                    <CloseIcon className="w-6 h-6" />
                   </button>
                 </div>
                 
@@ -466,9 +445,7 @@ const DatabaseManager = () => {
                       className="group px-6 py-3 border border-gray-300/50 rounded-xl text-sm font-medium text-gray-700 bg-white/50 hover:bg-gray-50/80 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-300 transition-all duration-200 flex items-center gap-2 hover:scale-105 shadow-sm"
                       onClick={() => setShowModal(false)}
                     >
-                      <svg className="w-4 h-4 transition-transform group-hover:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                      </svg>
+                      <CloseIcon className="w-4 h-4 transition-transform group-hover:rotate-90" />
                       Cancel
                     </button>
                     {modalMode !== 'view' && (
@@ -478,14 +455,9 @@ const DatabaseManager = () => {
                         disabled={loading}
                       >
                         {loading ? (
-                          <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                          </svg>
+                          <LoadingIcon className="w-4 h-4 animate-spin" />
                         ) : (
-                          <svg className="w-4 h-4 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                          </svg>
+                          <CheckIcon className="w-4 h-4 transition-transform group-hover:scale-110" />
                         )}
                         {loading ? 'Saving...' : 'Save'}
                       </button>
