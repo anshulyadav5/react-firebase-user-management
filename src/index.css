@@ -7,15 +7,15 @@
 
 @layer base {
   :root {
-    --color-primary: theme('colors.primary.600');
-    --color-primary-light: theme('colors.primary.100');
-    --color-secondary: theme('colors.secondary.600');
-    --color-success: theme('colors.green.600');
-    --color-error: theme('colors.red.600');
-    --color-warning: theme('colors.yellow.600');
-    --shadow-sm: theme('boxShadow.sm');
-    --shadow-md: theme('boxShadow.md');
-    --shadow-lg: theme('boxShadow.lg');
+    --color-primary: #2563eb;
+    --color-primary-light: #dbeafe;
+    --color-secondary: #475569;
+    --color-success: #059669;
+    --color-error: #dc2626;
+    --color-warning: #d97706;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   }
 
   * {
