@@ -7,6 +7,8 @@ import Auth from './components/Auth';
 import Dashboard from './components/Dashboard';
 import Profile from './components/Profile';
 import EmailComposer from './components/EmailComposer';
+import UserManagement from './components/UserManagement';
+import TestDatabase from './components/TestDatabase';
 import Toast from './components/ui/Toast';
 import { emailService } from './utils/emailService';
 import { profileService } from './utils/profileService';
@@ -19,6 +21,8 @@ const PAGE_TITLES = {
   [ROUTES.DASHBOARD]: 'Dashboard - User Management System',
   [ROUTES.COMPOSE]: 'Compose Email - User Management System',
   [ROUTES.PROFILE]: 'Profile Settings - User Management System',
+  [ROUTES.USER_MANAGEMENT]: 'User Management - User Management System',
+  [ROUTES.TEST_DATABASE]: 'Database Testing - User Management System',
   '/auth': 'Sign In - User Management System'
 };
 
@@ -135,6 +139,14 @@ function AppContent() {
                     onUpdateProfile={handleUpdateProfile}
                   />
                 } 
+              />
+              <Route 
+                path={ROUTES.USER_MANAGEMENT} 
+                element={<UserManagement />} 
+              />
+              <Route 
+                path={ROUTES.TEST_DATABASE} 
+                element={<TestDatabase />} 
               />
               <Route path="*" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
             </Routes>

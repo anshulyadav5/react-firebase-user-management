@@ -4,6 +4,8 @@ export const ROUTES = {
   DASHBOARD: '/dashboard',
   PROFILE: '/profile',
   COMPOSE: '/compose',
+  USER_MANAGEMENT: '/users',
+  TEST_DATABASE: '/test-db',
   AUTH: '/auth'
 };
 
