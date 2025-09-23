@@ -1,8 +1,12 @@
 // Utility functions and helpers
 export * from './constants';
-export * from './formatters';
+export * from './core';
 export * from './helpers';
+export * from './formatters';
 export * from './validation';
 
-// Logger utility
-export { default as logger } from './logger';
+// Development utilities
+export { logger, setupDevUtils } from './dev';
+
+// Logger utilities
+export { logger as utilLogger, Logger, LOG_LEVELS, logError, logWarn, logInfo, logDebug } from './logger';

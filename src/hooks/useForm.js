@@ -41,7 +41,7 @@ export const useForm = (initialValues = {}, validationSchema = null, onSubmit = 
     if (validationSchema && touched[name]) {
       validateField(name, values[name]);
     }
-  }, [validationSchema, touched, values]);
+  }, [validationSchema, touched, values, validateField]);
 
   // Validate a single field
   const validateField = useCallback((name, value) => {

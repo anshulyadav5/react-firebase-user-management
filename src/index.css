@@ -24,9 +24,9 @@
   --background-overlay: rgba(0, 0, 0, 0.5);
   
   /* Text Colors */
-  --text-primary: #1e293b;
-  --text-secondary: #64748b;
-  --text-muted: #94a3b8;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
   --text-inverse: #ffffff;
   
   /* Border & Divider Colors */
@@ -592,9 +592,9 @@ main {
     --background-light: var(--background-dark);
     --background-card: rgba(30, 41, 59, 0.8);
     --background-card-hover: rgba(30, 41, 59, 0.9);
-    --text-primary: #f1f5f9;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
     --border-color: #334155;
     --border-light: rgba(148, 163, 184, 0.2);
     --divider-color: #334155;

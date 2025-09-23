@@ -129,7 +129,7 @@ const Footer = () => {
         <div className="row align-items-center">
           <div className="col-md-6">
             <p className="text-muted small mb-0">
-              © {currentYear} UserManager. All rights reserved.
+              © {currentYear} User Management System. All rights reserved.
             </p>
           </div>
           <div className="col-md-6 text-md-end">

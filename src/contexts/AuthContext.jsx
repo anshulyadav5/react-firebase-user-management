@@ -11,7 +11,7 @@ import {
   OAuthProvider
 } from 'firebase/auth';
 import { auth } from '../firebase/config';
-import { UserService } from '../services/userService';
+import { UserService } from '../services';
 import { User } from '../models/User';
 import { logger } from '../utils';
 

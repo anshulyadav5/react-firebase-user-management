@@ -4,7 +4,7 @@ import { User } from '../models/User';
 import { logger } from '../utils';
 
 const UserManagement = () => {
-  const { UserService, currentUser, userProfile } = useAuth();
+  const { UserService, userProfile } = useAuth();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -12,7 +12,6 @@ const UserManagement = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedRole, setSelectedRole] = useState('all');
   const [showCreateModal, setShowCreateModal] = useState(false);
-  const [editingUser, setEditingUser] = useState(null);
   const [stats, setStats] = useState({
     totalUsers: 0,
     activeUsers: 0,
@@ -34,7 +33,7 @@ const UserManagement = () => {
     loadStats();
   }, []);
 
-  const loadUsers = async () => {
+  const loadUsers = useCallback(async () => {
     try {
       setLoading(true);
       const result = await UserService.getUsers({
@@ -48,22 +47,16 @@ const UserManagement = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [UserService]);
 
-  const loadStats = async () => {
+  const loadStats = useCallback(async () => {
     try {
-      const activeCount = await UserService.getActiveUsersCount();
-      const adminUsers = await UserService.getUsersByRole('admin');
-      
-      setStats({
-        totalUsers: users.length,
-        activeUsers: activeCount,
-        adminUsers: adminUsers.length
-      });
+      const statsData = await UserService.getUserStats();
+      setStats(statsData);
     } catch (error) {
-      logger.error('Error loading stats:', error);
+      logger.error('Error loading user stats:', error);
     }
-  };
+  }, [UserService]);
 
   const handleSearch = async () => {
     if (!searchTerm.trim()) {
@@ -123,16 +116,7 @@ const UserManagement = () => {
     }
   };
 
-  const handleUpdateUser = async (userId, updateData) => {
-    try {
-      await UserService.updateUser(userId, updateData);
-      setSuccess('User updated successfully!');
-      setEditingUser(null);
-      loadUsers();
-    } catch (error) {
-      setError('Failed to update user: ' + error.message);
-    }
-  };
+
 
   const handleToggleUserStatus = async (userId) => {
     try {
@@ -464,7 +448,7 @@ const UserManagement = () => {
                        <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                          <div className="flex items-center justify-end space-x-2">
                            <button
-                             onClick={() => setEditingUser(user)}
+                             onClick={() => console.log('Edit user:', user)}
                              className="group inline-flex items-center px-3 py-2 text-xs font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition-all duration-200 hover:scale-105 focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"
                            >
                              <EditIcon className="w-3 h-3 mr-1 group-hover:scale-110 transition-transform duration-200" />

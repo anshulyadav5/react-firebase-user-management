@@ -76,25 +76,25 @@
 .alert-success {
   background: rgba(16, 185, 129, 0.1);
   border-color: var(--success-color);
-  color: #065f46;
+  color: var(--success-color);
 }
 
 .alert-warning {
   background: rgba(245, 158, 11, 0.1);
   border-color: var(--warning-color);
-  color: #92400e;
+  color: var(--warning-color);
 }
 
 .alert-danger {
   background: rgba(239, 68, 68, 0.1);
   border-color: var(--error-color);
-  color: #991b1b;
+  color: var(--error-color);
 }
 
 .alert-info {
   background: rgba(6, 182, 212, 0.1);
   border-color: var(--info-color);
-  color: #0e7490;
+  color: var(--info-color);
 }
 
 /* Progress Bars */

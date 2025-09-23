@@ -4,7 +4,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import './index.css'
 import './styles/theme.css'
 import App from './App'
-import { logger } from './utils'
+import { logger, setupDevUtils } from './utils'
 
 // Development utilities
 if (import.meta.env.DEV) {
@@ -13,20 +13,20 @@ if (import.meta.env.DEV) {
     environment: 'development'
   });
   
-  // Load development utilities
-  import('./utils/devUtils').then(({ setupDevUtils }) => {
+  // Setup development utilities
+  try {
     setupDevUtils();
     logger.info('Development utilities loaded successfully', {
       component: 'main',
       environment: 'development'
     });
-  }).catch(error => {
+  } catch (error) {
     logger.error('Failed to load development utilities', {
       error: error.message,
       component: 'main',
       environment: 'development'
     });
-  });
+  }
 }
 
 createRoot(document.getElementById('root')).render(

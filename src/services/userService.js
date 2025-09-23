@@ -18,7 +18,7 @@ import {
 } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import { User } from '../models/User';
-import { ErrorHandler } from '../utils/validation';
+import { ErrorHandler } from '../utils/core';
 import { logger } from '../utils';
 import { DatabaseService } from './databaseService';
 

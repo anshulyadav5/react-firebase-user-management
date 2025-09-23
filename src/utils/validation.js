@@ -1,295 +1,130 @@
 /**
- * Validation Utilities
- * Reusable validation functions for forms and data
+ * Validation utilities for database operations and error handling
  */
 
-import { logger } from './logger';
-
-export class ValidationError extends Error {
-  constructor(message, field = null) {
-    super(message);
-    this.name = 'ValidationError';
-    this.field = field;
-  }
-}
-
-export const validation = {
-  // Email validation
-  email: (value) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!value) throw new ValidationError('Email is required', 'email');
-    if (!emailRegex.test(value)) throw new ValidationError('Please enter a valid email address', 'email');
-    return true;
-  },
-
-  // Password validation
-  password: (value, minLength = 6) => {
-    if (!value) throw new ValidationError('Password is required', 'password');
-    if (value.length < minLength) throw new ValidationError(`Password must be at least ${minLength} characters long`, 'password');
-    return true;
-  },
-
-  // Strong password validation
-  strongPassword: (value) => {
-    if (!value) throw new ValidationError('Password is required', 'password');
-    if (value.length < 8) throw new ValidationError('Password must be at least 8 characters long', 'password');
-    if (!/(?=.*[a-z])/.test(value)) throw new ValidationError('Password must contain at least one lowercase letter', 'password');
-    if (!/(?=.*[A-Z])/.test(value)) throw new ValidationError('Password must contain at least one uppercase letter', 'password');
-    if (!/(?=.*\d)/.test(value)) throw new ValidationError('Password must contain at least one number', 'password');
-    if (!/(?=.*[@$!%*?&])/.test(value)) throw new ValidationError('Password must contain at least one special character', 'password');
-    return true;
-  },
-
-  // Required field validation
-  required: (value, fieldName = 'Field') => {
-    if (!value || (typeof value === 'string' && !value.trim())) {
-      throw new ValidationError(`${fieldName} is required`, fieldName.toLowerCase());
-    }
-    return true;
-  },
-
-  // Phone number validation
-  phone: (value) => {
-    const phoneRegex = /^[+]?[1-9][\d]{0,15}$/;
-    if (value && !phoneRegex.test(value.replace(/\s/g, ''))) {
-      throw new ValidationError('Please enter a valid phone number', 'phone');
-    }
-    return true;
-  },
-
-  // Name validation
-  name: (value, fieldName = 'Name') => {
-    if (!value) throw new Error(`${fieldName} is required`);
-    if (value.length < 2) throw new Error(`${fieldName} must be at least 2 characters long`);
-    if (value.length > 50) throw new Error(`${fieldName} must be less than 50 characters`);
-    if (!/^[a-zA-Z\s]+$/.test(value)) throw new Error(`${fieldName} can only contain letters and spaces`);
-    return true;
-  },
-
-  // URL validation
-  url: (value) => {
-    const urlRegex = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i;
-    if (value && !urlRegex.test(value)) {
-      throw new Error('Please enter a valid URL');
-    }
-    return true;
-  },
-
-  // Confirm password validation
-  confirmPassword: (password, confirmPassword) => {
-    if (!confirmPassword) throw new Error('Please confirm your password');
-    if (password !== confirmPassword) throw new Error('Passwords do not match');
-    return true;
-  },
-
-  // Age validation
-  age: (value, minAge = 13, maxAge = 120) => {
-    const age = parseInt(value);
-    if (isNaN(age)) throw new Error('Please enter a valid age');
-    if (age < minAge) throw new Error(`Age must be at least ${minAge}`);
-    if (age > maxAge) throw new Error(`Age must be less than ${maxAge}`);
-    return true;
-  },
-
-  // Date validation
-  date: (value) => {
-    const date = new Date(value);
-    if (isNaN(date.getTime())) throw new Error('Please enter a valid date');
-    return true;
-  },
-
-  // Future date validation
-  futureDate: (value) => {
-    const date = new Date(value);
-    const now = new Date();
-    if (isNaN(date.getTime())) throw new Error('Please enter a valid date');
-    if (date <= now) throw new Error('Date must be in the future');
-    return true;
-  },
-
-  // Past date validation
-  pastDate: (value) => {
-    const date = new Date(value);
-    const now = new Date();
-    if (isNaN(date.getTime())) throw new Error('Please enter a valid date');
-    if (date >= now) throw new Error('Date must be in the past');
-    return true;
-  }
-};
-
-// Validation schema builder
-export const createValidationSchema = (rules) => {
-  const schema = {};
-  
-  Object.keys(rules).forEach(field => {
-    schema[field] = (value) => {
-      const fieldRules = Array.isArray(rules[field]) ? rules[field] : [rules[field]];
-      
-      for (const rule of fieldRules) {
-        if (typeof rule === 'function') {
-          rule(value);
-        } else if (typeof rule === 'object' && rule.validator) {
-          rule.validator(value, ...rule.params || []);
-        }
-      }
-      
-      return true;
-    };
-  });
-  
-  return schema;
-};
-
-// Error handling utilities
 export class ErrorHandler {
-  static handleValidationErrors(errors) {
-    if (errors.length > 0) {
-      const errorMessage = errors.map(error => error.message).join(', ');
-      throw new ValidationError(errorMessage);
-    }
-  }
-
-  static handleFirestoreError(error) {
-    logger.error('Firestore Error:', error);
+  static handle(error, context = '') {
+    console.error(`Error in ${context}:`, error);
     
-    switch (error.code) {
-      case 'permission-denied':
-        throw new Error('You do not have permission to perform this action');
-      case 'not-found':
-        throw new Error('The requested document was not found');
-      case 'already-exists':
-        throw new Error('A document with this ID already exists');
-      case 'failed-precondition':
-        throw new Error('The operation failed due to a precondition');
-      case 'aborted':
-        throw new Error('The operation was aborted due to a conflict');
-      case 'out-of-range':
-        throw new Error('The operation was attempted past the valid range');
-      case 'unimplemented':
-        throw new Error('This operation is not implemented or supported');
-      case 'internal':
-        throw new Error('An internal error occurred');
-      case 'unavailable':
-        throw new Error('The service is currently unavailable');
-      case 'data-loss':
-        throw new Error('Unrecoverable data loss or corruption');
-      default:
-        throw new Error(error.message || 'An unknown error occurred');
+    // Return a user-friendly error message
+    if (error.code) {
+      switch (error.code) {
+        case 'permission-denied':
+          return 'You do not have permission to perform this action.';
+        case 'not-found':
+          return 'The requested resource was not found.';
+        case 'already-exists':
+          return 'This resource already exists.';
+        case 'invalid-argument':
+          return 'Invalid data provided.';
+        case 'unauthenticated':
+          return 'Please log in to continue.';
+        default:
+          return 'An unexpected error occurred. Please try again.';
+      }
     }
+    
+    return error.message || 'An unexpected error occurred.';
   }
 
-  static async safeExecute(operation, errorMessage = 'Operation failed') {
+  static async withErrorHandling(operation, context = '') {
     try {
       return await operation();
     } catch (error) {
-      if (error instanceof ValidationError) {
-        throw error;
-      }
-      
-      if (error.code) {
-        this.handleFirestoreError(error);
-      }
-      
-      logger.error(errorMessage, error);
-      throw new Error(`${errorMessage}: ${error.message}`);
+      const message = this.handle(error, context);
+      throw new Error(message);
     }
   }
 }
 
-// Database-specific validation utilities
-export const DatabaseValidation = {
-  validateUser: (userData) => {
-    const errors = [];
-
-    try {
-      validation.required(userData.email, 'Email');
-      validation.email(userData.email);
-    } catch (error) {
-      errors.push({ field: error.field, message: error.message });
+export class DatabaseValidation {
+  static validateUserId(userId) {
+    if (!userId || typeof userId !== 'string' || userId.trim().length === 0) {
+      throw new Error('Valid user ID is required');
     }
-
-    if (userData.displayName) {
-      try {
-        validation.name(userData.displayName, 'Display Name');
-      } catch (error) {
-        errors.push({ field: error.field, message: error.message });
-      }
-    }
-
-    if (userData.phone) {
-      try {
-        validation.phone(userData.phone);
-      } catch (error) {
-        errors.push({ field: error.field, message: error.message });
-      }
-    }
-
-    return errors;
-  },
-
-  validateProject: (projectData) => {
-    const errors = [];
-
-    try {
-      validation.required(projectData.name, 'Project Name');
-      if (projectData.name && (projectData.name.length < 2 || projectData.name.length > 100)) {
-        throw new ValidationError('Project name must be between 2 and 100 characters', 'name');
-      }
-    } catch (error) {
-      errors.push({ field: error.field, message: error.message });
-    }
-
-    if (projectData.description && projectData.description.length > 500) {
-      errors.push({ field: 'description', message: 'Description must be less than 500 characters' });
-    }
-
-    if (projectData.dueDate) {
-      try {
-        validation.date(projectData.dueDate);
-      } catch (error) {
-        errors.push({ field: error.field, message: error.message });
-      }
-    }
-
-    return errors;
-  },
-
-  validateTask: (taskData) => {
-    const errors = [];
-
-    try {
-      validation.required(taskData.title, 'Task Title');
-      if (taskData.title && (taskData.title.length < 2 || taskData.title.length > 100)) {
-        throw new ValidationError('Task title must be between 2 and 100 characters', 'title');
-      }
-    } catch (error) {
-      errors.push({ field: error.field, message: error.message });
-    }
-
-    try {
-      validation.required(taskData.projectId, 'Project ID');
-    } catch (error) {
-      errors.push({ field: error.field, message: error.message });
-    }
-
-    if (taskData.dueDate) {
-      try {
-        validation.date(taskData.dueDate);
-      } catch (error) {
-        errors.push({ field: error.field, message: error.message });
-      }
-    }
-
-    const validStatuses = ['pending', 'in_progress', 'completed', 'cancelled'];
-    if (taskData.status && !validStatuses.includes(taskData.status)) {
-      errors.push({ field: 'status', message: 'Invalid task status' });
-    }
-
-    const validPriorities = ['low', 'medium', 'high', 'urgent'];
-    if (taskData.priority && !validPriorities.includes(taskData.priority)) {
-      errors.push({ field: 'priority', message: 'Invalid task priority' });
-    }
-
-    return errors;
+    return userId.trim();
   }
-};
+
+  static validateEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email || !emailRegex.test(email)) {
+      throw new Error('Valid email address is required');
+    }
+    return email.toLowerCase().trim();
+  }
+
+  static validateUserData(userData) {
+    if (!userData || typeof userData !== 'object') {
+      throw new Error('User data must be an object');
+    }
+
+    const required = ['email'];
+    for (const field of required) {
+      if (!userData[field]) {
+        throw new Error(`${field} is required`);
+      }
+    }
+
+    if (userData.email) {
+      userData.email = this.validateEmail(userData.email);
+    }
+
+    return userData;
+  }
+
+  static validateEmailData(emailData) {
+    if (!emailData || typeof emailData !== 'object') {
+      throw new Error('Email data must be an object');
+    }
+
+    const required = ['to', 'subject', 'body'];
+    for (const field of required) {
+      if (!emailData[field]) {
+        throw new Error(`${field} is required`);
+      }
+    }
+
+    if (emailData.to) {
+      emailData.to = this.validateEmail(emailData.to);
+    }
+
+    return emailData;
+  }
+
+  static validateProjectData(projectData) {
+    if (!projectData || typeof projectData !== 'object') {
+      throw new Error('Project data must be an object');
+    }
+
+    const required = ['name', 'userId'];
+    for (const field of required) {
+      if (!projectData[field]) {
+        throw new Error(`${field} is required`);
+      }
+    }
+
+    return projectData;
+  }
+
+  static validateTaskData(taskData) {
+    if (!taskData || typeof taskData !== 'object') {
+      throw new Error('Task data must be an object');
+    }
+
+    const required = ['title', 'projectId', 'userId'];
+    for (const field of required) {
+      if (!taskData[field]) {
+        throw new Error(`${field} is required`);
+      }
+    }
+
+    return taskData;
+  }
+
+  static sanitizeInput(input) {
+    if (typeof input === 'string') {
+      return input.trim().replace(/[<>]/g, '');
+    }
+    return input;
+  }
+}

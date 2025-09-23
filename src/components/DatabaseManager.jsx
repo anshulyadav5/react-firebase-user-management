@@ -3,19 +3,11 @@
  * Provides a comprehensive interface for managing all database collections
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../hooks/useAuth';
-import { useNavigate } from 'react-router-dom';
 import { logger } from '../utils';
-import { 
-  collection, 
-  getDocs, 
-  doc, 
-  deleteDoc, 
-  addDoc, 
-  updateDoc 
-} from 'firebase/firestore';
-import { db } from '../firebase/config';
+import { DatabaseService } from '../services';
+import { DatabaseModels } from '../models/Database';
 
 const DatabaseManager = () => {
   const { currentUser } = useAuth();
@@ -34,9 +26,9 @@ const DatabaseManager = () => {
   useEffect(() => {
     loadData();
     loadStats();
-  }, [activeCollection]);
+  }, [activeCollection, loadData, loadStats]);
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -56,9 +48,9 @@ const DatabaseManager = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [activeCollection]);
 
-  const loadStats = async () => {
+  const loadStats = useCallback(async () => {
     try {
       const result = await DatabaseService.getStats();
       if (result.success) {
@@ -67,7 +59,7 @@ const DatabaseManager = () => {
     } catch (err) {
       logger.error('Failed to load stats:', err);
     }
-  };
+  }, []);
 
   const handleCreate = () => {
     setSelectedItem(null);

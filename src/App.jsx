@@ -2,11 +2,7 @@ import React, { useState, useEffect, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { useAuth } from './hooks/useAuth';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import Auth from './components/Auth';
-import Toast from './components/ui/Toast';
-import LoadingSpinner from './components/ui/LoadingSpinner';
+import { Toast, LoadingSpinner } from './components/ui';
 
 // Lazy load main components
 const Dashboard = React.lazy(() => import('./components/Dashboard'));
@@ -15,7 +11,11 @@ const EmailComposer = React.lazy(() => import('./components/EmailComposer'));
 const UserManagement = React.lazy(() => import('./components/UserManagement'));
 const DatabaseManager = React.lazy(() => import('./components/DatabaseManager'));
 const Landing = React.lazy(() => import('./components/Landing'));
-import { DatabaseService } from './services/databaseService';
+const Navbar = React.lazy(() => import('./components/Navbar'));
+const Footer = React.lazy(() => import('./components/Footer'));
+const Auth = React.lazy(() => import('./components/Auth'));
+
+import { DatabaseService, UserService } from './services';
 import { ROUTES, TOAST_TYPES } from './utils/constants';
 import './App.css';
 
@@ -76,8 +76,8 @@ function AppContent() {
 
   const handleUpdateProfile = async (profileData) => {
     try {
-      const result = await profileService.updateProfile(profileData);
-      showToast(result.message, TOAST_TYPES.SUCCESS);
+      const result = await UserService.updateUser(currentUser.uid, profileData);
+      showToast('Profile updated successfully', TOAST_TYPES.SUCCESS);
       return result;
     } catch (error) {
       showToast(error.message, TOAST_TYPES.ERROR);
