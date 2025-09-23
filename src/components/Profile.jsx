@@ -65,38 +65,40 @@ const Profile = () => {
   };
 
   const InfoItem = ({ label, field, value, editable = true }) => (
-    <div className="border-b border-gray-200 py-4">
-      <label className="block text-sm font-medium text-gray-700 mb-2">{label}</label>
-      <div className="flex items-center justify-between">
+    <div className="border-b border-gray-200 py-2 sm:py-3 lg:py-4">
+      <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-1 sm:mb-2">{label}</label>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-0">
         {isEditing[field] ? (
-          <div className="flex-1 flex items-center space-x-2">
+          <div className="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <input
-              type={field === 'email' ? 'email' : 'text'}
+              type={field === 'email' ? 'email' : field === 'bio' ? 'text' : 'text'}
               value={value}
               onChange={(e) => handleInputChange(field, e.target.value)}
-              className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="flex-1 px-3 py-2 text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[44px]"
               placeholder={`Enter ${label.toLowerCase()}`}
             />
-            <button
-              onClick={() => handleSave(field)}
-              className="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm transition-colors"
-            >
-              Save
-            </button>
-            <button
-              onClick={() => handleCancel(field)}
-              className="bg-gray-500 hover:bg-gray-600 text-white px-3 py-1 rounded text-sm transition-colors"
-            >
-              Cancel
-            </button>
+            <div className="flex gap-2">
+              <button
+                onClick={() => handleSave(field)}
+                className="bg-green-500 hover:bg-green-600 text-white px-3 py-2 rounded text-sm transition-colors flex-1 sm:flex-none min-h-[44px] flex items-center justify-center"
+              >
+                Save
+              </button>
+              <button
+                onClick={() => handleCancel(field)}
+                className="bg-gray-500 hover:bg-gray-600 text-white px-3 py-2 rounded text-sm transition-colors flex-1 sm:flex-none min-h-[44px] flex items-center justify-center"
+              >
+                Cancel
+              </button>
+            </div>
           </div>
         ) : (
-          <div className="flex items-center justify-between w-full">
-            <span className="text-gray-900">{value || '-'}</span>
+          <div className="flex items-center justify-between w-full min-h-[44px]">
+            <span className="text-sm sm:text-base text-gray-900 break-words flex-1 mr-2 py-2">{value || '-'}</span>
             {editable && (
               <button
                 onClick={() => handleEdit(field)}
-                className="text-blue-600 hover:text-blue-700 ml-2"
+                className="text-blue-600 hover:text-blue-700 text-lg sm:text-xl flex-shrink-0 p-2 min-h-[44px] min-w-[44px] flex items-center justify-center"
                 title="Edit"
               >
                 ✏️
@@ -114,80 +116,104 @@ const Profile = () => {
   );
 
   return (
-    <div className="main-content">
+    <div className="main-content animate-fade-in">
       {/* Page Title */}
-      <div className="text-center py-6 mb-6 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg">
-        <h1 className="text-4xl font-bold text-gray-800 mb-2">Profile</h1>
-        <p className="text-gray-600">Manage your account information</p>
+      <div className="text-center py-4 sm:py-6 lg:py-8 mb-4 sm:mb-6 lg:mb-8 bg-gradient-to-r from-green-50 to-blue-50 rounded-xl mx-2 sm:mx-0 border border-green-100">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold gradient-text mb-2 sm:mb-3 px-4">Profile</h1>
+        <p className="text-sm sm:text-base lg:text-lg text-gray-600 px-4">Manage your account information and settings</p>
       </div>
       
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
-        <h2 className="text-3xl font-bold text-gray-800">User Profile</h2>
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 sm:mb-6 lg:mb-8 gap-3 sm:gap-4 px-2 sm:px-0">
+        <div className="flex-1 min-w-0">
+          <nav className="text-xs sm:text-sm text-gray-500 mb-2">
+            <span>Dashboard</span>
+            <span className="mx-2">&gt;</span>
+            <span className="text-blue-600">Profile</span>
+          </nav>
+          <h2 className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-bold text-gray-800 truncate">User Profile</h2>
+        </div>
         <button
           onClick={() => navigate('/dashboard')}
-          className="btn btn-secondary"
+          className="btn btn-secondary w-full sm:w-auto min-h-[44px] flex items-center justify-center"
         >
-          ← Back to Dashboard
+          <svg className="w-4 h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span className="truncate">Back to Dashboard</span>
         </button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 px-2 sm:px-0">
         {/* Profile Picture Section */}
-        <div className="lg:col-span-1">
-          <div className="card text-center">
-            <div className="mb-4">
+        <div className="lg:col-span-1 order-2 lg:order-1">
+          <div className="card text-center animate-slide-in">
+            <div className="mb-4 sm:mb-6">
               {currentUser?.photoURL ? (
                 <img
                   src={currentUser.photoURL}
                   alt="Profile Picture"
-                  className="w-32 h-32 rounded-full mx-auto object-cover"
+                  className="w-24 h-24 sm:w-32 sm:h-32 lg:w-36 lg:h-36 xl:w-40 xl:h-40 rounded-full mx-auto object-cover border-4 border-blue-100 shadow-lg"
                 />
               ) : (
-                <div className="w-32 h-32 rounded-full mx-auto bg-blue-500 flex items-center justify-center text-white text-4xl font-bold">
+                <div className="w-24 h-24 sm:w-32 sm:h-32 lg:w-36 lg:h-36 xl:w-40 xl:h-40 rounded-full mx-auto bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-bold shadow-lg border-4 border-blue-100">
                   {getInitials()}
                 </div>
               )}
             </div>
-            <button className="btn btn-primary">
-              Change Photo
+            <button className="btn btn-primary w-full min-h-[44px] flex items-center justify-center">
+              <svg className="w-4 h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span className="truncate">Change Photo</span>
             </button>
           </div>
 
           {/* Account Stats */}
-          <div className="card mt-6">
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">Account Stats</h3>
-            <div className="space-y-3">
-              <div className="flex justify-between">
-                <span className="text-gray-600">Member since</span>
-                <span className="font-medium">
+          <div className="card mt-4 sm:mt-6 animate-slide-in" style={{animationDelay: '0.1s'}}>
+            <h3 className="text-base sm:text-lg lg:text-xl font-semibold text-gray-800 mb-3 sm:mb-4 flex items-center">
+              <svg className="w-4 h-4 sm:w-5 sm:h-5 mr-2 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+              <span className="truncate">Account Stats</span>
+            </h3>
+            <div className="space-y-3 sm:space-y-4">
+              <div className="flex justify-between items-center p-2 sm:p-3 bg-gray-50 rounded-lg">
+                <span className="text-xs sm:text-sm text-gray-600 font-medium">Member since</span>
+                <span className="text-xs sm:text-sm font-semibold text-gray-800 text-right">
                   {currentUser?.metadata?.creationTime ? 
                     new Date(currentUser.metadata.creationTime).toLocaleDateString() : 
                     'Recently'
                   }
                 </span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-gray-600">Last login</span>
-                <span className="font-medium">
+              <div className="flex justify-between items-center p-2 sm:p-3 bg-gray-50 rounded-lg">
+                <span className="text-xs sm:text-sm text-gray-600 font-medium">Last login</span>
+                <span className="text-xs sm:text-sm font-semibold text-gray-800 text-right">
                   {currentUser?.metadata?.lastSignInTime ? 
                     new Date(currentUser.metadata.lastSignInTime).toLocaleDateString() : 
                     'Today'
                   }
                 </span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-gray-600">Emails sent</span>
-                <span className="font-medium">0</span>
+              <div className="flex justify-between items-center p-2 sm:p-3 bg-gray-50 rounded-lg">
+                <span className="text-xs sm:text-sm text-gray-600 font-medium">Emails sent</span>
+                <span className="text-xs sm:text-sm font-semibold text-blue-600">0</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* Profile Information */}
-        <div className="lg:col-span-2">
-          <div className="card">
-            <h3 className="text-xl font-semibold text-gray-800 mb-6">Personal Information</h3>
+        <div className="lg:col-span-2 order-1 lg:order-2">
+          <div className="card animate-slide-in" style={{animationDelay: '0.2s'}}>
+            <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-gray-800 mb-4 sm:mb-6 flex items-center">
+              <svg className="w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+              <span className="truncate">Personal Information</span>
+            </h3>
             
             <div className="space-y-1">
               <InfoItem 
@@ -220,26 +246,45 @@ const Profile = () => {
           </div>
 
           {/* Security Section */}
-          <div className="card mt-6">
-            <h3 className="text-xl font-semibold text-gray-800 mb-6">Security Settings</h3>
+          <div className="card mt-6 animate-slide-in" style={{animationDelay: '0.3s'}}>
+            <h3 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6 flex items-center">
+              <svg className="w-6 h-6 mr-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              Security Settings
+            </h3>
             
             <div className="space-y-4">
-              <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
-                <div>
-                  <h4 className="font-medium text-gray-800">Password</h4>
-                  <p className="text-sm text-gray-600">Last updated 30 days ago</p>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-4 border border-gray-200 rounded-lg hover:border-blue-300 transition-colors gap-4 sm:gap-0">
+                <div className="flex items-center flex-1">
+                  <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                    <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-gray-800">Password</h4>
+                    <p className="text-sm text-gray-600">Last updated 30 days ago</p>
+                  </div>
                 </div>
-                <button className="btn btn-primary">
+                <button className="btn btn-primary w-full sm:w-auto">
                   Change Password
                 </button>
               </div>
               
-              <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
-                <div>
-                  <h4 className="font-medium text-gray-800">Two-Factor Authentication</h4>
-                  <p className="text-sm text-gray-600">Add an extra layer of security</p>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-4 border border-gray-200 rounded-lg hover:border-blue-300 transition-colors gap-4 sm:gap-0">
+                <div className="flex items-center flex-1">
+                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                    <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-gray-800">Two-Factor Authentication</h4>
+                    <p className="text-sm text-gray-600">Add an extra layer of security</p>
+                  </div>
                 </div>
-                <button className="btn btn-primary">
+                <button className="btn btn-primary w-full sm:w-auto">
                   Enable 2FA
                 </button>
               </div>

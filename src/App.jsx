@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { useAuth } from './hooks/useAuth';
-import Header from './components/Header';
+import Navbar from './components/Navbar';
 import Auth from './components/Auth';
 import Dashboard from './components/Dashboard';
 import Profile from './components/Profile';
@@ -12,6 +12,36 @@ import { emailService } from './utils/emailService';
 import { profileService } from './utils/profileService';
 import { ROUTES, TOAST_TYPES } from './constants';
 import './App.css';
+
+// Page title configuration
+const PAGE_TITLES = {
+  [ROUTES.HOME]: 'User Management System - Secure Authentication & Email Platform',
+  [ROUTES.DASHBOARD]: 'Dashboard - User Management System',
+  [ROUTES.COMPOSE]: 'Compose Email - User Management System',
+  [ROUTES.PROFILE]: 'Profile Settings - User Management System',
+  '/auth': 'Sign In - User Management System'
+};
+
+// Component to handle dynamic page titles
+function PageTitle() {
+  const location = useLocation();
+  const { currentUser } = useAuth();
+  
+  useEffect(() => {
+    const currentPath = location.pathname;
+    let title = PAGE_TITLES[currentPath] || 'User Management System';
+    
+    // Add user-specific context if logged in
+    if (currentUser && currentPath !== '/auth') {
+      const userName = currentUser.displayName || currentUser.email?.split('@')[0] || 'User';
+      title = title.replace('User Management System', `${userName}'s Dashboard`);
+    }
+    
+    document.title = title;
+  }, [location.pathname, currentUser]);
+  
+  return null;
+}
 
 function AppContent() {
   const { currentUser } = useAuth();
@@ -48,8 +78,9 @@ function AppContent() {
   };
 
   return (
-    <div className="app-container">
-      <Header />
+    <div className="app-container min-h-screen bg-gray-50">
+      <PageTitle />
+      <Navbar />
       
       {toast && (
         <Toast 
@@ -59,13 +90,25 @@ function AppContent() {
         />
       )}
       
-      <main className="main-content">
+      <main className="main-content pt-16">{/* Add padding-top to account for fixed navbar */}
         {!currentUser ? (
           <div className="form-container">
-            <Auth />
+            <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+              <div className="max-w-md w-full space-y-8">
+                <div className="text-center">
+                  <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">
+                    Welcome Back
+                  </h1>
+                  <p className="text-sm sm:text-base text-gray-600">
+                    Sign in to your account to continue
+                  </p>
+                </div>
+                <Auth />
+              </div>
+            </div>
           </div>
         ) : (
-          <div>
+          <div className="authenticated-content">
             <Routes>
               <Route path={ROUTES.HOME} element={<Navigate to={ROUTES.DASHBOARD} replace />} />
               <Route 
@@ -98,6 +141,22 @@ function AppContent() {
           </div>
         )}
       </main>
+      
+      {/* Footer */}
+      <footer className="bg-white border-t border-gray-200 mt-auto">
+        <div className="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row justify-between items-center text-sm text-gray-500">
+            <p>&copy; 2024 User Management System. All rights reserved.</p>
+            <div className="flex space-x-4 mt-2 sm:mt-0">
+              <span>Secure</span>
+              <span>•</span>
+              <span>Responsive</span>
+              <span>•</span>
+              <span>Modern</span>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
