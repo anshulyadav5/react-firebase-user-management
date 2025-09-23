@@ -20,7 +20,7 @@
   "functions": [
     {
       "source": "functions",
-      "codebase": "default",
+      "codebase": "react-firebase-user-mgmt",
       "runtime": "nodejs18"
     }
   ],

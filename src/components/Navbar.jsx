@@ -59,7 +59,7 @@ const Navbar = () => {
       name: 'Dashboard',
       path: ROUTES.DASHBOARD,
       icon: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
         </svg>
       )
@@ -68,7 +68,7 @@ const Navbar = () => {
       name: 'Compose',
       path: ROUTES.COMPOSE,
       icon: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
         </svg>
       )
@@ -77,8 +77,17 @@ const Navbar = () => {
       name: 'Users',
       path: ROUTES.USER_MANAGEMENT,
       icon: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
+        </svg>
+      )
+    },
+    {
+      name: 'Database',
+      path: '/database',
+      icon: (
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
         </svg>
       )
     },
@@ -86,7 +95,7 @@ const Navbar = () => {
       name: 'Profile',
       path: ROUTES.PROFILE,
       icon: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
         </svg>
       )
@@ -96,22 +105,29 @@ const Navbar = () => {
   if (!currentUser) {
     return (
       <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-transparent'
+        isScrolled ? 'bg-white/95 backdrop-blur-md shadow-xl border-b border-gray-200' : 'bg-transparent'
       }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
               <div className="flex-shrink-0 flex items-center">
-                <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center mr-3">
-                  <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-10 h-10 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg ring-2 ring-white/20">
+                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                 </div>
-                <h1 className={`text-xl font-bold transition-colors duration-300 ${
-                  isScrolled ? 'text-gray-900' : 'text-white'
-                }`}>
-                  User Management
-                </h1>
+                <div>
+                  <h1 className={`text-2xl font-bold transition-colors duration-300 ${
+                    isScrolled ? 'text-gray-900' : 'text-white'
+                  }`}>
+                    EmailApp
+                  </h1>
+                  <p className={`text-sm font-medium transition-colors duration-300 ${
+                    isScrolled ? 'text-gray-600' : 'text-white/80'
+                  }`}>
+                    User Management System
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -123,44 +139,49 @@ const Navbar = () => {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
       isScrolled 
-        ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200' 
-        : 'bg-white/90 backdrop-blur-sm'
+        ? 'bg-white/95 backdrop-blur-md shadow-xl border-b border-gray-200' 
+        : 'bg-white/90 backdrop-blur-sm shadow-lg'
     }`}>
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-14 sm:h-16">
+        <div className="flex justify-between items-center h-16 sm:h-18">
           {/* Logo and Brand */}
-          <div className="flex items-center space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-3 sm:space-x-4">
             <div className="flex-shrink-0">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-lg flex items-center justify-center">
-                <svg className="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-12 h-12 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg ring-2 ring-blue-100 hover:ring-blue-200 transition-all duration-300">
+                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
             </div>
             <div className="hidden xs:block sm:block">
-              <h1 className="text-lg sm:text-xl font-bold text-gray-900">EmailApp</h1>
-              <p className="text-xs text-gray-500 -mt-1 hidden sm:block">User Management</p>
+              <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">EmailApp</h1>
+              <p className="text-xs sm:text-sm text-gray-600 font-medium -mt-1 hidden sm:block">User Management System</p>
             </div>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-1">
+          <div className="hidden md:flex items-center space-x-1 lg:space-x-2">
             {navigationItems.map((item) => (
               <button
                 key={item.path}
                 onClick={() => handleNavigation(item.path)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                className={`group relative px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center space-x-2 ${
                   isActiveRoute(item.path)
-                    ? isScrolled
-                      ? 'bg-blue-100 text-blue-700 shadow-sm'
-                      : 'bg-white/20 text-white shadow-sm'
+                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/25 ring-2 ring-blue-100'
                     : isScrolled
-                      ? 'text-gray-600 hover:text-blue-700 hover:bg-blue-50'
-                      : 'text-blue-100 hover:text-white hover:bg-white/10'
+                    ? 'text-gray-700 hover:text-blue-600 hover:bg-blue-50 hover:shadow-md hover:scale-105'
+                    : 'text-gray-600 hover:text-blue-600 hover:bg-white/80 hover:shadow-lg hover:scale-105'
                 }`}
               >
-                {item.icon}
-                {item.name}
+                <span className={`text-lg transition-transform duration-300 ${
+                  isActiveRoute(item.path) ? 'scale-110' : 'group-hover:scale-110'
+                }`}>
+                  {item.icon}
+                </span>
+                <span className="hidden lg:inline-block font-medium">{item.name}</span>
+                {isActiveRoute(item.path) && (
+                  <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-white rounded-full"></div>
+                )}
               </button>
             ))}
           </div>
@@ -170,38 +191,43 @@ const Navbar = () => {
             {/* Mobile Menu Button */}
             <button
               onClick={toggleMobileMenu}
-              className="lg:hidden p-2 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:ring-blue-500 min-w-[44px] min-h-[44px] flex items-center justify-center"
+              className="lg:hidden group relative p-2.5 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 border border-blue-200 hover:border-blue-300 transition-all duration-300 hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
               aria-label="Toggle mobile menu"
               aria-expanded={isMobileMenuOpen}
             >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isMobileMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+              <svg className={`w-5 h-5 text-blue-600 transition-transform duration-300 ${isMobileMenuOpen ? 'rotate-90' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {isMobileMenuOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                )}
               </svg>
             </button>
 
-            {/* User Profile */}
-            <div className="flex items-center space-x-2 sm:space-x-3 bg-gray-100 border border-gray-200 rounded-lg px-2 sm:px-3 py-2 transition-all duration-300">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 transition-all duration-300">
-                {getInitials()}
+            {/* User Profile Section */}
+            <div className="hidden md:flex items-center space-x-4">
+              <div className="flex items-center space-x-3 px-4 py-2 rounded-xl bg-gradient-to-r from-gray-50 to-blue-50 border border-gray-200 hover:border-blue-300 transition-all duration-300 hover:shadow-md">
+                <div className="w-10 h-10 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-sm shadow-lg ring-2 ring-white">
+                  {getInitials()}
+                </div>
+                <div className="text-left">
+                  <p className="text-sm font-semibold text-gray-900 leading-tight">
+                    {currentUser.displayName || 'User'}
+                  </p>
+                  <p className="text-xs text-gray-600 leading-tight truncate max-w-[150px]">
+                    {currentUser.email}
+                  </p>
+                </div>
               </div>
-              <div className="hidden md:block min-w-0">
-                <p className="text-sm font-medium text-gray-900 truncate max-w-32 lg:max-w-40 transition-colors duration-300">
-                  {currentUser.displayName || currentUser.email}
-                </p>
-                <p className="text-xs text-gray-600 truncate max-w-32 lg:max-w-40 transition-colors duration-300">
-                  {currentUser.email}
-                </p>
-              </div>
+              
               <button
                 onClick={handleLogout}
-                className="bg-red-500 hover:bg-red-600 focus:bg-red-600 text-white px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2 flex items-center gap-2 flex-shrink-0 border border-red-400/20"
-                aria-label="Logout"
-                title="Logout"
+                className="group flex items-center space-x-2 px-4 py-2.5 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white rounded-xl font-semibold text-sm transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-red-500/25 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                 </svg>
-                <span className="hidden sm:inline">Logout</span>
+                <span className="hidden lg:inline-block">Logout</span>
               </button>
             </div>
           </div>
@@ -209,35 +235,53 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden">
-            <div className="px-3 sm:px-4 pt-4 pb-6 space-y-2 bg-white border-t border-gray-200 shadow-lg">
+          <div className="lg:hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-xl">
+            <div className="px-4 py-6 space-y-3">
+              {/* Mobile User Profile */}
+              <div className="flex items-center space-x-3 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-100 mb-6">
+                <div className="w-12 h-12 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 rounded-full flex items-center justify-center text-white font-bold shadow-lg ring-2 ring-white">
+                  {getInitials()}
+                </div>
+                <div>
+                  <p className="font-semibold text-gray-900 text-base">
+                    {currentUser.displayName || 'User'}
+                  </p>
+                  <p className="text-sm text-gray-600 truncate max-w-[200px]">
+                    {currentUser.email}
+                  </p>
+                </div>
+              </div>
+
+              {/* Mobile Navigation Items */}
               {navigationItems.map((item) => (
                 <button
                   key={item.path}
                   onClick={() => handleNavigation(item.path)}
-                  className={`flex items-center gap-3 px-4 py-4 rounded-lg text-base font-medium transition-all duration-200 w-full text-left min-h-[48px] ${
+                  className={`w-full flex items-center space-x-4 px-4 py-3.5 rounded-xl font-semibold text-left transition-all duration-300 ${
                     isActiveRoute(item.path)
-                      ? 'bg-blue-100 text-blue-700 border border-blue-200'
-                      : 'text-gray-700 hover:text-blue-700 hover:bg-blue-50 border border-transparent hover:border-blue-200'
+                      ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/25'
+                      : 'text-gray-700 hover:text-blue-600 hover:bg-blue-50 hover:shadow-md hover:scale-[1.02]'
                   }`}
                 >
-                  <span className="text-lg">{item.icon}</span>
-                  <span>{item.name}</span>
+                  <span className={`text-xl transition-transform duration-300 ${
+                    isActiveRoute(item.path) ? 'scale-110' : ''
+                  }`}>
+                    {item.icon}
+                  </span>
+                  <span className="text-base">{item.name}</span>
                 </button>
               ))}
-              
+
               {/* Mobile Logout Button */}
-              <div className="pt-4 mt-4 border-t border-gray-200">
-                <button
-                  onClick={handleLogout}
-                  className="flex items-center gap-3 px-4 py-4 rounded-lg text-base font-medium transition-all duration-200 w-full text-left min-h-[48px] text-red-600 hover:text-red-700 hover:bg-red-50 border border-transparent hover:border-red-200"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                  </svg>
-                  <span>Logout</span>
-                </button>
-              </div>
+              <button
+                onClick={handleLogout}
+                className="w-full flex items-center space-x-4 px-4 py-3.5 mt-6 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white rounded-xl font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-red-500/25 hover:scale-[1.02]"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                <span className="text-base">Logout</span>
+              </button>
             </div>
           </div>
         )}

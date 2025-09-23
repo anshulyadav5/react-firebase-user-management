@@ -65,7 +65,7 @@ const EmailComposer = () => {
         </div>
         <button
           onClick={() => navigate('/dashboard')}
-          className="btn btn-secondary w-full sm:w-auto"
+          className="bg-gray-600 text-white hover:bg-gray-700 focus:ring-gray-500 inline-flex items-center justify-center font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed px-4 py-2 text-sm w-full sm:w-auto"
         >
           <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -174,11 +174,11 @@ const EmailComposer = () => {
             <button
               type="submit"
               disabled={!isFormValid || isSending}
-              className="btn btn-primary w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
+              className="bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500 inline-flex items-center justify-center font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed px-4 py-2 text-sm w-full sm:w-auto"
             >
               {isSending ? (
                 <>
-                  <div className="loading-spinner mr-2"></div>
+                  <div className="animate-spin h-4 w-4 border-2 border-current border-t-transparent rounded-full mr-2"></div>
                   Sending...
                 </>
               ) : (
@@ -194,7 +194,7 @@ const EmailComposer = () => {
             <button
               type="button"
               onClick={() => setEmailData({ to: '', subject: '', message: '' })}
-              className="btn btn-secondary w-full sm:w-auto"
+              className="bg-gray-600 text-white hover:bg-gray-700 focus:ring-gray-500 inline-flex items-center justify-center font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed px-4 py-2 text-sm w-full sm:w-auto"
               disabled={isSending}
             >
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -205,7 +205,7 @@ const EmailComposer = () => {
             
             <button
               type="button"
-              className="btn btn-secondary w-full sm:w-auto"
+              className="bg-gray-600 text-white hover:bg-gray-700 focus:ring-gray-500 inline-flex items-center justify-center font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed px-4 py-2 text-sm w-full sm:w-auto"
               disabled={isSending}
             >
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

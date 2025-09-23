@@ -128,45 +128,45 @@ const Auth = () => {
       <div className="max-w-md w-full space-y-6 sm:space-y-8">
         {/* Header */}
         <div className="text-center">
-          <div className="mx-auto h-12 w-12 sm:h-16 sm:w-16 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl flex items-center justify-center mb-4 sm:mb-6">
-            <svg className="h-6 w-6 sm:h-8 sm:w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          <div className="mx-auto h-14 w-14 sm:h-18 sm:w-18 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl flex items-center justify-center mb-6 sm:mb-8 shadow-lg shadow-blue-500/25 ring-1 ring-white/20">
+            <svg className="h-7 w-7 sm:h-9 sm:w-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+          <h1 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent mb-3">
             {isLogin ? 'Welcome Back' : 'Create Account'}
-          </h2>
-          <p className="text-sm sm:text-base text-gray-600">
+          </h1>
+          <p className="text-base sm:text-lg text-gray-600 font-medium">
             {isLogin ? 'Sign in to your account' : 'Join our secure platform'}
           </p>
         </div>
 
         {/* Error/Success Messages */}
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm flex items-center gap-2">
-            <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-4 rounded-xl text-sm flex items-start gap-3 shadow-sm">
+            <svg className="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            {error}
+            <span className="font-medium">{error}</span>
           </div>
         )}
         
         {success && (
-          <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg text-sm flex items-center gap-2">
-            <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-4 rounded-xl text-sm flex items-start gap-3 shadow-sm">
+            <svg className="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            {success}
+            <span className="font-medium">{success}</span>
           </div>
         )}
 
         {/* Main Form */}
-        <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-4 sm:p-6 lg:p-8">
-          <form className="space-y-4 sm:space-y-6" onSubmit={handleSubmit}>
+        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 sm:p-8 lg:p-10 backdrop-blur-sm">
+          <form className="space-y-5 sm:space-y-6" onSubmit={handleSubmit}>
             {!isLogin && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <div>
-                  <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="firstName" className="block text-sm font-semibold text-gray-700 mb-2">
                     First Name
                   </label>
                   <input
@@ -176,12 +176,12 @@ const Auth = () => {
                     required
                     value={formData.firstName}
                     onChange={handleInputChange}
-                    className="w-full px-3 sm:px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-base"
+                    className="w-full px-4 py-3.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 text-base bg-gray-50/50 hover:bg-white focus:bg-white"
                     placeholder="Enter first name"
                   />
                 </div>
                 <div>
-                  <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="lastName" className="block text-sm font-semibold text-gray-700 mb-2">
                     Last Name
                   </label>
                   <input
@@ -191,7 +191,7 @@ const Auth = () => {
                     required
                     value={formData.lastName}
                     onChange={handleInputChange}
-                    className="w-full px-3 sm:px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-base"
+                    className="w-full px-4 py-3.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 text-base bg-gray-50/50 hover:bg-white focus:bg-white"
                     placeholder="Enter last name"
                   />
                 </div>
@@ -199,7 +199,7 @@ const Auth = () => {
             )}
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
                 Email Address
               </label>
               <input
@@ -210,13 +210,13 @@ const Auth = () => {
                 required
                 value={formData.email}
                 onChange={handleInputChange}
-                className="w-full px-3 sm:px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-base"
+                className="w-full px-4 py-3.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 text-base bg-gray-50/50 hover:bg-white focus:bg-white"
                 placeholder="Enter your email"
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-2">
                 Password
               </label>
               <input
@@ -227,14 +227,14 @@ const Auth = () => {
                 required
                 value={formData.password}
                 onChange={handleInputChange}
-                className="w-full px-3 sm:px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-base"
+                className="w-full px-4 py-3.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 text-base bg-gray-50/50 hover:bg-white focus:bg-white"
                 placeholder="Enter your password"
               />
             </div>
 
             {!isLogin && (
               <div>
-                <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="confirmPassword" className="block text-sm font-semibold text-gray-700 mb-2">
                   Confirm Password
                 </label>
                 <input
@@ -245,7 +245,7 @@ const Auth = () => {
                   required
                   value={formData.confirmPassword}
                   onChange={handleInputChange}
-                  className="w-full px-3 sm:px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-base"
+                  className="w-full px-4 py-3.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 text-base bg-gray-50/50 hover:bg-white focus:bg-white"
                   placeholder="Confirm your password"
                 />
               </div>
@@ -254,7 +254,7 @@ const Auth = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-semibold py-3 sm:py-4 px-4 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-base min-h-[48px]"
+              className="w-full bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 text-base min-h-[56px] shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 transform hover:-translate-y-0.5"
             >
               {loading ? (
                 <>
@@ -262,11 +262,11 @@ const Auth = () => {
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                   </svg>
-                  Processing...
+                  <span className="font-medium">Processing...</span>
                 </>
               ) : (
                 <>
-                  {isLogin ? 'Sign In' : 'Create Account'}
+                  <span className="font-semibold">{isLogin ? 'Sign In' : 'Create Account'}</span>
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                   </svg>
@@ -276,59 +276,59 @@ const Auth = () => {
           </form>
 
           {/* Divider */}
-          <div className="mt-6 sm:mt-8">
+          <div className="mt-8">
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-300" />
+                <div className="w-full border-t border-gray-200" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-4 bg-white text-gray-500 font-medium">Or continue with</span>
+                <span className="px-6 bg-white text-gray-500 font-semibold">Or continue with</span>
               </div>
             </div>
           </div>
 
           {/* OAuth Buttons */}
-          <div className="mt-4 sm:mt-6 space-y-3">
+          <div className="mt-6 space-y-4">
             <button
               type="button"
               onClick={() => handleOAuthSignIn(signInWithGoogle, 'Google')}
               disabled={loading}
-              className="w-full flex items-center justify-center px-4 py-3 sm:py-4 border border-gray-300 rounded-lg bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-base min-h-[48px]"
+              className="w-full flex items-center justify-center px-6 py-4 border border-gray-300 rounded-xl bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed text-base min-h-[56px] shadow-sm hover:shadow-md group"
             >
               <GoogleIcon />
-              <span className="text-gray-700 font-medium">Continue with Google</span>
+              <span className="text-gray-700 font-semibold group-hover:text-gray-900">Continue with Google</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleOAuthSignIn(signInWithGitHub, 'GitHub')}
               disabled={loading}
-              className="w-full flex items-center justify-center px-4 py-3 sm:py-4 border border-gray-300 rounded-lg bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-base min-h-[48px]"
+              className="w-full flex items-center justify-center px-6 py-4 border border-gray-300 rounded-xl bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed text-base min-h-[56px] shadow-sm hover:shadow-md group"
             >
               <GitHubIcon />
-              <span className="text-gray-700 font-medium">Continue with GitHub</span>
+              <span className="text-gray-700 font-semibold group-hover:text-gray-900">Continue with GitHub</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleOAuthSignIn(signInWithMicrosoft, 'Microsoft')}
               disabled={loading}
-              className="w-full flex items-center justify-center px-4 py-3 sm:py-4 border border-gray-300 rounded-lg bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-base min-h-[48px]"
+              className="w-full flex items-center justify-center px-6 py-4 border border-gray-300 rounded-xl bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed text-base min-h-[56px] shadow-sm hover:shadow-md group"
             >
               <MicrosoftIcon />
-              <span className="text-gray-700 font-medium">Continue with Microsoft</span>
+              <span className="text-gray-700 font-semibold group-hover:text-gray-900">Continue with Microsoft</span>
             </button>
           </div>
         </div>
 
         {/* Toggle Login/Register */}
         <div className="text-center">
-          <p className="text-sm sm:text-base text-gray-600">
+          <p className="text-base text-gray-600">
             {isLogin ? "Don't have an account?" : "Already have an account?"}
             <button
               type="button"
               onClick={() => setIsLogin(!isLogin)}
-              className="ml-2 text-blue-600 hover:text-blue-700 font-semibold transition-colors min-h-[44px] inline-flex items-center"
+              className="ml-2 text-blue-600 hover:text-blue-700 font-semibold transition-colors min-h-[44px] inline-flex items-center underline decoration-2 underline-offset-4 hover:decoration-blue-700"
             >
               {isLogin ? 'Sign up' : 'Sign in'}
             </button>

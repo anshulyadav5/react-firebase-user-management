@@ -1,62 +1,126 @@
 /**
  * User Service
- * Handles all CRUD operations for user management with Firestore
+ * Handles user-related operations using Firebase Functions
  */
-
-import { 
-  collection, 
-  doc, 
-  getDoc, 
-  getDocs, 
-  addDoc, 
-  updateDoc, 
-  deleteDoc, 
-  setDoc,
-  query, 
-  where, 
-  orderBy, 
-  limit, 
-  startAfter,
-  serverTimestamp,
-  writeBatch,
-  increment
-} from 'firebase/firestore';
-import { db } from '../firebase/config';
-import { User } from '../models/User';
-
-const USERS_COLLECTION = 'users';
 
 export class UserService {
   /**
-   * Create a new user in Firestore
+   * Create a new user profile
    */
   static async createUser(userData) {
     try {
-      const user = new User(userData);
-      const validation = user.validate();
-      
-      if (!validation.isValid) {
-        throw new Error(`Validation failed: ${validation.errors.join(', ')}`);
+      // Validate required fields
+      if (!userData.email || !userData.displayName) {
+        throw new Error('Email and display name are required');
       }
 
-      const userDoc = {
-        ...user.toFirestore(),
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
-      };
-
-      // If uid is provided, use it as document ID
-      if (user.uid) {
-        const docRef = doc(db, USERS_COLLECTION, user.uid);
-        await setDoc(docRef, userDoc);
-        return { id: user.uid, ...userDoc };
+      // Use Firebase Functions for user creation
+      const { FunctionsService } = await import('./functionsService');
+      const result = await FunctionsService.createUserProfile(userData);
+      
+      if (result.success) {
+        return { success: true, user: result.data };
       } else {
-        const docRef = await addDoc(collection(db, USERS_COLLECTION), userDoc);
-        return { id: docRef.id, ...userDoc };
+        throw new Error(result.error);
       }
     } catch (error) {
       console.error('Error creating user:', error);
-      throw new Error(`Failed to create user: ${error.message}`);
+      return { success: false, error: error.message };
+    }
+  }
+
+  /**
+   * Get user by ID
+   */
+  static async getUserById(userId) {
+    try {
+      const { FunctionsService } = await import('./functionsService');
+      const result = await FunctionsService.getUserById(userId);
+      
+      if (result.success) {
+        return { success: true, user: result.data };
+      } else {
+        throw new Error(result.error);
+      }
+    } catch (error) {
+      console.error('Error getting user:', error);
+      return { success: false, error: error.message };
+    }
+  }
+
+  /**
+   * Update user profile
+   */
+  static async updateUser(userId, updates) {
+    try {
+      const { FunctionsService } = await import('./functionsService');
+      const result = await FunctionsService.updateUser(userId, updates);
+      
+      if (result.success) {
+        return { success: true, user: result.data };
+      } else {
+        throw new Error(result.error);
+      }
+    } catch (error) {
+      console.error('Error updating user:', error);
+      return { success: false, error: error.message };
+    }
+  }
+
+  /**
+   * Delete user
+   */
+  static async deleteUser(userId) {
+    try {
+      const { FunctionsService } = await import('./functionsService');
+      const result = await FunctionsService.deleteUser(userId);
+      
+      if (result.success) {
+        return { success: true };
+      } else {
+        throw new Error(result.error);
+      }
+    } catch (error) {
+      console.error('Error deleting user:', error);
+      return { success: false, error: error.message };
+    }
+  }
+
+  /**
+   * Get all users with pagination
+   */
+  static async getAllUsers(limit = 50, startAfter = null) {
+    try {
+      const { FunctionsService } = await import('./functionsService');
+      const result = await FunctionsService.getAllUsers(limit, startAfter);
+      
+      if (result.success) {
+        return { success: true, users: result.data.users, lastDoc: result.data.lastDoc };
+      } else {
+        throw new Error(result.error);
+      }
+    } catch (error) {
+      console.error('Error getting users:', error);
+      return { success: false, error: error.message };
+    }
+  }
+
+  /**
+   * Search users
+   */
+  static async searchUsers(query, filters = {}) {
+    try {
+      const { FunctionsService } = await import('./functionsService');
+      const result = await FunctionsService.searchUsers(query, filters);
+      
+      if (result.success) {
+        return { success: true, users: result.data };
+      } else {
+        throw new Error(result.error);
+      }
+    } catch (error) {
+      console.error('Error searching users:', error);
+      return { success: false, error: error.message };
     }
   }
 

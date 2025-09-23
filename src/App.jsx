@@ -1,14 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { useAuth } from './hooks/useAuth';
 import Navbar from './components/Navbar';
 import Auth from './components/Auth';
-import Dashboard from './components/Dashboard';
-import Profile from './components/Profile';
-import EmailComposer from './components/EmailComposer';
-import UserManagement from './components/UserManagement';
 import Toast from './components/ui/Toast';
+import LoadingSpinner from './components/ui/LoadingSpinner';
+
+// Lazy load main components
+const Dashboard = React.lazy(() => import('./components/Dashboard'));
+const Profile = React.lazy(() => import('./components/Profile'));
+const EmailComposer = React.lazy(() => import('./components/EmailComposer'));
+const UserManagement = React.lazy(() => import('./components/UserManagement'));
+const DatabaseManager = React.lazy(() => import('./components/DatabaseManager'));
 import { emailService } from './utils/emailService';
 import { profileService } from './utils/profileService';
 import { ROUTES, TOAST_TYPES } from './constants';
@@ -21,6 +25,7 @@ const PAGE_TITLES = {
   [ROUTES.PROFILE]: 'Profile - User Management System',
   [ROUTES.COMPOSE]: 'Compose Email - User Management System',
   [ROUTES.USER_MANAGEMENT]: 'User Management - User Management System',
+  '/database': 'Database Manager - User Management System',
   '/auth': 'Authentication - User Management System'
 };
 
@@ -111,39 +116,49 @@ function AppContent() {
           </div>
         ) : (
           <div className="authenticated-content">
-            <Routes>
-              <Route path={ROUTES.HOME} element={<Navigate to={ROUTES.DASHBOARD} replace />} />
-              <Route 
-                path={ROUTES.DASHBOARD} 
-                element={
-                  <Dashboard 
-                    user={currentUser} 
-                  />
-                } 
-              />
-              <Route 
-                path={ROUTES.COMPOSE} 
-                element={
-                  <EmailComposer 
-                    onSendEmail={handleSendEmail}
-                  />
-                } 
-              />
-              <Route 
-                path={ROUTES.PROFILE} 
-                element={
-                  <Profile 
-                    user={currentUser}
-                    onUpdateProfile={handleUpdateProfile}
-                  />
-                } 
-              />
-              <Route 
-                path={ROUTES.USER_MANAGEMENT} 
-                element={<UserManagement />} 
-              />
-              <Route path="*" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
-            </Routes>
+            <Suspense fallback={
+              <div className="flex items-center justify-center min-h-screen">
+                <LoadingSpinner size="large" text="Loading..." />
+              </div>
+            }>
+              <Routes>
+                <Route path={ROUTES.HOME} element={<Navigate to={ROUTES.DASHBOARD} replace />} />
+                <Route 
+                  path={ROUTES.DASHBOARD} 
+                  element={
+                    <Dashboard 
+                      user={currentUser} 
+                    />
+                  } 
+                />
+                <Route 
+                  path={ROUTES.COMPOSE} 
+                  element={
+                    <EmailComposer 
+                      onSendEmail={handleSendEmail}
+                    />
+                  } 
+                />
+                <Route 
+                  path={ROUTES.PROFILE} 
+                  element={
+                    <Profile 
+                      user={currentUser}
+                      onUpdateProfile={handleUpdateProfile}
+                    />
+                  } 
+                />
+                <Route 
+                  path={ROUTES.USER_MANAGEMENT} 
+                  element={<UserManagement />} 
+                />
+                <Route 
+                  path="/database" 
+                  element={<DatabaseManager />} 
+                />
+                <Route path="*" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
+              </Routes>
+            </Suspense>
           </div>
         )}
       </main>

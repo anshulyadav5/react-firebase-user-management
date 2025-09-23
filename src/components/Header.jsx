@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import { useNavigate } from 'react-router-dom';
+import { EmailIcon, DashboardIcon, EditIcon, UserIcon, MenuIcon, LogoutIcon } from './ui/Icons';
 
 const Header = () => {
   const { currentUser, logout } = useAuth();
@@ -33,55 +34,47 @@ const Header = () => {
   };
 
   return (
-    <nav className="bg-gradient-to-r from-blue-600 to-indigo-700 shadow-lg sticky top-0 z-50 border-b border-blue-500/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 sm:h-18">
+    <nav className="bg-blue-600 shadow-lg sticky top-0 border-b border-blue-700">
+      <div className="container mx-auto px-3 sm:px-4 lg:px-6">
+        <div className="flex justify-between items-center w-full py-2 sm:py-3">
           {/* Logo and Title */}
-          <div className="flex items-center min-w-0 flex-1">
-            <div className="flex-shrink-0 flex items-center">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-white/20 rounded-lg flex items-center justify-center mr-3">
-                <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
+          <div className="flex items-center flex-grow min-w-0">
+            <div className="flex items-center min-w-0">
+              <div className="bg-white bg-opacity-25 rounded p-2 mr-2 sm:mr-3 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 flex-shrink-0">
+                <EmailIcon className="w-5 h-5 text-white" />
               </div>
-              <div>
-                <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white">User Management System</h1>
-                <p className="hidden sm:block text-blue-100 text-sm lg:text-base">Secure Authentication & Email Platform</p>
+              <div className="min-w-0 flex-1">
+                <h1 className="text-white mb-0 text-lg sm:text-xl font-bold truncate">User Management System</h1>
+                <p className="text-blue-200 mb-0 text-xs sm:text-sm hidden sm:block truncate">Secure Authentication & Email Platform</p>
               </div>
             </div>
           </div>
           
           {/* Navigation Links and User Menu */}
           {currentUser && (
-            <div className="flex items-center space-x-2 sm:space-x-4">
+            <div className="flex items-center flex-shrink-0">
               {/* Desktop Navigation Links */}
-              <div className="hidden lg:flex items-center space-x-1">
+              <div className="hidden lg:flex items-center mr-2 lg:mr-3 space-x-1">
                 <button
                   onClick={() => navigate('/dashboard')}
-                  className="text-blue-100 hover:text-white hover:bg-white/10 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2"
+                  className="text-blue-200 hover:text-white px-2 lg:px-3 py-2 mr-1 flex items-center gap-1 lg:gap-2 transition-colors duration-200 bg-transparent border-none text-sm"
                 >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                  </svg>
-                  Dashboard
+                  <DashboardIcon className="w-5 h-5" />
+                  <span className="hidden xl:inline">Dashboard</span>
                 </button>
                 <button
                   onClick={() => navigate('/compose')}
-                  className="text-blue-100 hover:text-white hover:bg-white/10 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2"
+                  className="text-blue-200 hover:text-white px-2 lg:px-3 py-2 mr-1 flex items-center gap-1 lg:gap-2 transition-colors duration-200 bg-transparent border-none text-sm"
                 >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                  </svg>
-                  Compose
+                  <EditIcon className="w-5 h-5" />
+                  <span className="hidden xl:inline">Compose</span>
                 </button>
                 <button
                   onClick={() => navigate('/profile')}
-                  className="text-blue-100 hover:text-white hover:bg-white/10 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2"
+                  className="text-blue-200 hover:text-white px-2 lg:px-3 py-2 mr-1 flex items-center gap-1 lg:gap-2 transition-colors duration-200 bg-transparent border-none text-sm"
                 >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                  </svg>
-                  Profile
+                  <UserIcon className="w-5 h-5" />
+                  <span className="hidden xl:inline">Profile</span>
                 </button>
               </div>
 
@@ -89,48 +82,36 @@ const Header = () => {
               <div className="lg:hidden">
                 <button
                   onClick={toggleMobileMenu}
-                  className="text-white hover:text-blue-100 hover:bg-white/10 p-2 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white/20"
+                  className="text-white p-2 bg-transparent border-none hover:bg-white hover:bg-opacity-10 transition-colors duration-200 rounded-md min-h-[44px] min-w-[44px] flex items-center justify-center"
                   aria-label="Toggle mobile menu"
                 >
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isMobileMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
-                  </svg>
+                  <MenuIcon isOpen={isMobileMenuOpen} className="w-5 h-5" />
                 </button>
               </div>
 
               {/* User Info and Logout */}
-              <div className="flex items-center space-x-3 bg-white/10 backdrop-blur-sm rounded-lg px-3 py-2 border border-white/20">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 bg-gradient-to-br from-white/30 to-white/10 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0 border border-white/20">
+              <div className="flex items-center bg-white bg-opacity-10 rounded px-2 sm:px-3 py-1.5 sm:py-2 mr-1 sm:mr-2 border border-white border-opacity-25">
+                <div className="bg-white bg-opacity-25 rounded-full flex items-center justify-center text-white font-bold border border-white border-opacity-25 w-8 h-8 sm:w-9 sm:h-9 text-xs sm:text-sm">
                   {getInitials()}
                 </div>
-                <div className="hidden md:block min-w-0">
-                  <p className="text-white text-sm font-medium truncate max-w-32 lg:max-w-40">
+                <div className="hidden md:block ml-2 min-w-0 flex-1">
+                  <p className="text-white mb-0 text-xs sm:text-sm font-medium truncate max-w-[100px] sm:max-w-[120px]">
                     {currentUser.displayName || currentUser.email}
                   </p>
-                  <p className="text-blue-100 text-xs truncate max-w-32 lg:max-w-40">
+                  <p className="text-blue-200 mb-0 truncate text-xs max-w-[100px] sm:max-w-[120px]">
                     {currentUser.email}
                   </p>
                 </div>
                 <button
                   onClick={handleLogout}
-                  className="bg-red-500 hover:bg-red-600 focus:bg-red-600 text-white px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2 focus:ring-offset-blue-600 flex items-center gap-2 flex-shrink-0 border border-red-400/20"
+                  className="bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 inline-flex items-center justify-center font-medium rounded transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm gap-1 sm:gap-2 ml-1 sm:ml-2"
                   aria-label="Logout from your account"
                   title="Logout"
                 >
-                  <svg 
-                    className="w-4 h-4" 
-                    fill="none" 
-                    stroke="currentColor" 
-                    viewBox="0 0 24 24"
+                  <LogoutIcon 
+                    className="w-4 h-4"
                     aria-hidden="true"
-                  >
-                    <path 
-                      strokeLinecap="round" 
-                      strokeLinejoin="round" 
-                      strokeWidth={2} 
-                      d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" 
-                    />
-                  </svg>
+                  />
                   <span className="hidden sm:inline">Logout</span>
                 </button>
               </div>
@@ -141,32 +122,26 @@ const Header = () => {
         {/* Mobile Menu */}
         {currentUser && isMobileMenuOpen && (
           <div className="lg:hidden">
-            <div className="px-4 pt-4 pb-6 space-y-2 bg-blue-700/50 backdrop-blur-sm rounded-lg mt-4 border border-blue-500/30">
+            <div className="px-3 pt-3 pb-4 mt-3 bg-blue-700 rounded mx-1 sm:mx-0">
               <button
                 onClick={() => handleNavigation('/dashboard')}
-                className="text-blue-100 hover:text-white hover:bg-blue-600/30 flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium transition-all duration-200 w-full text-left border border-transparent hover:border-blue-400/20"
+                className="text-blue-200 hover:text-white flex items-center gap-3 px-3 py-3 w-full text-left bg-transparent border-none transition-colors duration-200 rounded-md min-h-[48px] text-base"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
+                <DashboardIcon className="w-5 h-5 flex-shrink-0" />
                 Dashboard
               </button>
               <button
                 onClick={() => handleNavigation('/compose')}
-                className="text-blue-100 hover:text-white hover:bg-blue-600/30 flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium transition-all duration-200 w-full text-left border border-transparent hover:border-blue-400/20"
+                className="text-blue-200 hover:text-white flex items-center gap-3 px-3 py-3 w-full text-left bg-transparent border-none transition-colors duration-200 rounded-md min-h-[48px] text-base"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                </svg>
+                <EditIcon className="w-5 h-5 flex-shrink-0" />
                 Compose Email
               </button>
               <button
                 onClick={() => handleNavigation('/profile')}
-                className="text-blue-100 hover:text-white hover:bg-blue-600/30 flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium transition-all duration-200 w-full text-left border border-transparent hover:border-blue-400/20"
+                className="text-blue-200 hover:text-white flex items-center gap-3 px-3 py-3 w-full text-left bg-transparent border-none transition-colors duration-200 rounded-md min-h-[48px] text-base"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
+                <UserIcon className="w-5 h-5 flex-shrink-0" />
                 Profile Settings
               </button>
             </div>
