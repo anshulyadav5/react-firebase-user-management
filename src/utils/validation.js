@@ -3,8 +3,6 @@
  * Reusable validation functions for forms and data
  */
 
-import { auth, db } from '../firebase/config';
-import { doc, getDoc } from 'firebase/firestore';
 import { logger } from './logger';
 
 export class ValidationError extends Error {
@@ -52,7 +50,7 @@ export const validation = {
 
   // Phone number validation
   phone: (value) => {
-    const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+    const phoneRegex = /^[+]?[1-9][\d]{0,15}$/;
     if (value && !phoneRegex.test(value.replace(/\s/g, ''))) {
       throw new ValidationError('Please enter a valid phone number', 'phone');
     }

@@ -93,7 +93,7 @@ export const VALIDATION_RULES = {
     PATTERN: /^[a-zA-Z\s]+$/
   },
   PHONE: {
-    PATTERN: /^[\+]?[1-9][\d]{0,15}$/
+    PATTERN: /^[+]?[1-9][\d]{0,15}$/
   }
 };
 
@@ -158,7 +158,6 @@ export const ERROR_MESSAGES = {
   UNAUTHORIZED: 'You are not authorized to perform this action.',
   FORBIDDEN: 'Access denied. You do not have permission to access this resource.',
   NOT_FOUND: 'The requested resource was not found.',
-  VALIDATION: 'Please check your input and try again.',
   SERVER_ERROR: 'Server error. Please try again later.',
   TIMEOUT: 'Request timeout. Please try again.',
   
